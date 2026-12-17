@@ -48,8 +48,7 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   They are not spread over the 16 affine classes of optimal S-boxes (Leander and Poschmann): 8 classes lie
   in G0, 8 in G2 and 36 in G8, the class of SKINNY and Piccolo. All have exactly 3 quadratic components and
   branch number 2, so **an optimal S-box from any other affine class, or with branch number 3, needs at
-  least 5 instructions.** PRESENT (G1) and PRINCE (G13) could not have been made cheaper by the choice of
-  S-box within their class.
+  least 5 instructions.** For example, no S-box in the affine class of PRESENT (G1) or PRINCE (G13) reaches 4.
   **So a cipher designer can have best-possible security and the lowest possible cost at the same time,
   but it has to be chosen on purpose.** `lut3.py` finds the exact cost of a 4-bit S-box in seconds, so it
   can serve as a filter when searching for new S-boxes.
