@@ -1,18 +1,24 @@
-"""Independent check: turn every circuit into AVX-512 vpternlog C code, compile with zig cc, run on this CPU
-and compare against a plain table lookup of the S-box written in C. Shares no code with lut3.py.
+"""Independent check: turn every circuit into AVX-512 vpternlog C code, compile it, run it on this CPU and
+compare against a plain table lookup of the S-box. Shares no code with lut3.py. Needs an AVX-512 CPU.
 
-  python hwcheck.py data/min4.jsonl
+  python check_hw.py data/circuits4.jsonl data/ascon.json      # compiler: $CC, default "zig cc"
 """
-import json, subprocess, sys, os
+import json, os, shlex, subprocess, sys
 
-src = sys.argv[1]
-rows = [json.loads(l) for l in open(src) if json.loads(l).get('circuit')]
+
+def load(path):
+    """Rows with a circuit from a .jsonl file (one S-box per line) or a .json file (one S-box)."""
+    rows = [json.loads(l) for l in open(path)] if path.endswith('.jsonl') else [json.load(open(path))]
+    return [r for r in rows if r.get('circuit')]
+
+
+rows = [r for p in sys.argv[1:] for r in load(p)]
 C = ['#include <immintrin.h>', '#include <stdio.h>', '#include <stdint.h>', '']
 for k, r in enumerate(rows):
     c = r['circuit']
     n = c['n']
     C.append(f'static int check{k}(void) {{')
-    C.append(f'  static const int S[{1 << n}] = {{{",".join(str(int(ch, 16)) for ch in (r["lut"].split(",") if "," in r["lut"] else r["lut"]))}}};')
+    C.append(f'  static const int S[{1 << n}] = {{{",".join(str(int(ch, 16)) for ch in (r["sbox"].split(",") if "," in r["sbox"] else r["sbox"]))}}};')
     # bitsliced inputs: 64-bit lane j holds bit x of input i for x = 64*j .. (all lanes same pattern for n<=6)
     C.append(f'  __m512i v[{n + len(c["gates"])}];')
     for i in range(n):
@@ -32,6 +38,7 @@ for k, r in enumerate(rows):
     C.append(f'  if (check{k}()) ok++; else printf("FAIL {r["name"]}\\n");')
 C.append(f'  printf("%d/{len(rows)} circuits correct on hardware\\n", ok); return ok != {len(rows)}; }}')
 os.makedirs('build', exist_ok=True)
-open('build/hwcheck.c', 'w').write('\n'.join(C))
-subprocess.run(['zig', 'cc', '-O1', '-mavx512f', '-o', 'build/hwcheck.exe', 'build/hwcheck.c'], check=True)
-sys.exit(subprocess.run([os.path.abspath('build/hwcheck.exe')]).returncode)
+open('build/check_hw.c', 'w').write('\n'.join(C))
+cc = shlex.split(os.environ.get('CC', 'zig cc'))
+subprocess.run(cc + ['-O1', '-mavx512f', '-o', 'build/check_hw.exe', 'build/check_hw.c'], check=True)
+sys.exit(subprocess.run([os.path.abspath('build/check_hw.exe')]).returncode)

@@ -1,0 +1,3 @@
+{"cube": "ascon_k8/cube_0_3", "verified": true, "solve_s": 21.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 377065 lemmas checked, 410153 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_0", "verified": true, "solve_s": 23.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 367018 lemmas checked, 385970 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_5", "verified": true, "solve_s": 49.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 704664 lemmas checked, 766223 deletions ignored)"}

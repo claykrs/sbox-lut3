@@ -1,0 +1,1 @@
+python-sat>=1.9.dev27   # tested version; provides the CaDiCaL 1.9.5 solver with proof output

@@ -5,7 +5,12 @@ NOT is free inside the circuit (a consumer absorbs it); outputs must be exact, n
 An output may be an input wire directly (cost 0). Row x of the truth table is input x; input i = bit i of x,
 output j = bit j of S[x].
 
-  python lut3.py <hex-sbox> [--n N] [--kmax K] [--timeout SEC]
+  python lut3.py c56b90ad3ef84712          # 4-bit S-box (PRESENT), one hex digit per entry
+  python lut3.py 4,b,1f,14,1a,15,9,2,1b,5,8,12,1d,3,6,1c,1e,13,7,e,0,d,11,18,10,c,1,19,16,a,f,17 --n 5   # Ascon
+
+Prints {"sbox", "min", "lower_bound", "circuit"}. A circuit is {"n", "gates", "outputs"}: gate g (node n+g) is
+[a, b, c, table], meaning node n+g = bit (a + 2b + 4c) of table, where a, b, c are the values of earlier nodes;
+outputs[j] is the node holding output bit j.
 """
 import argparse, itertools, json, sys, threading, time
 from pysat.solvers import Solver
@@ -99,6 +104,12 @@ def build(n, targets, k, pool=None, sym=True):
     return cl, decode
 
 
+def trivial_bound(n, targets):
+    """Each distinct target that is not an input needs its own gate."""
+    inputs = evaluate({'n': n, 'gates': []})
+    return len({f for f in targets if f not in inputs})
+
+
 def evaluate(c):
     """Truth tables (ints over 2^n rows) of every node."""
     n = c['n']
@@ -118,6 +129,7 @@ def evaluate(c):
 
 
 def check(c, targets):
+    """True if circuit c computes exactly the target truth tables."""
     v = evaluate(c)
     return [v[g] for g in c['outputs']] == list(targets)
 
@@ -144,7 +156,7 @@ def solve(n, targets, k, timeout=None, solver='cadical195'):
 
 def minimize(n, targets, kmax=20, timeout=None, kmin=None, log=sys.stderr):
     """Smallest k with a circuit; returns (best_circuit, proved_lower_bound)."""
-    lb = kmin if kmin is not None else len({f for f in targets if f not in evaluate({'n': n, 'gates': []})})
+    lb = kmin if kmin is not None else trivial_bound(n, targets)
     k = lb
     while k <= kmax:
         t0 = time.time()
@@ -160,14 +172,14 @@ def minimize(n, targets, kmax=20, timeout=None, kmin=None, log=sys.stderr):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('sbox', help='hex string, one digit per entry for 4-bit, or comma list')
-    ap.add_argument('--n', type=int, default=4)
-    ap.add_argument('--m', type=int)
-    ap.add_argument('--kmax', type=int, default=20)
-    ap.add_argument('--timeout', type=float)
+    ap.add_argument('sbox', help='hex string with one digit per entry (4-bit), or comma-separated hex entries')
+    ap.add_argument('--n', type=int, default=4, help='input bits')
+    ap.add_argument('--m', type=int, help='output bits (default n)')
+    ap.add_argument('--kmax', type=int, default=20, help='give up above this many instructions')
+    ap.add_argument('--timeout', type=float, help='seconds per SAT call')
     a = ap.parse_args()
     sb = [int(x, 16) for x in (a.sbox.split(',') if ',' in a.sbox else a.sbox)]
     assert len(sb) == 1 << a.n
     targets = columns(sb, a.n, a.m or a.n)
     c, lb = minimize(a.n, targets, a.kmax, a.timeout)
-    print(json.dumps({'sbox': a.sbox, 'min_gates': len(c['gates']) if c else None, 'lower_bound': lb, 'circuit': c}))
+    print(json.dumps({'sbox': a.sbox, 'min': len(c['gates']) if c else None, 'lower_bound': lb, 'circuit': c}))

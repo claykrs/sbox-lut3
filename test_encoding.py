@@ -1,7 +1,8 @@
-"""Soundness check for UNSAT claims: build random k-gate circuits, take 4 of their nodes as outputs,
-and require lut3.solve(.., k) to be SAT (with and without symmetry breaking). An UNSAT here = encoding bug.
+"""Soundness test for every "impossible" claim: build random k-gate circuits, take 4 of their nodes as
+outputs, and require the k-gate CNF to be satisfiable, with and without symmetry breaking. Any UNSAT here
+would mean the encoding wrongly rules out real circuits. Exit code 0 = no failures.
 
-  python planted.py [--trials 60] [--k 5 6 7]
+  python test_encoding.py [--trials 60] [--k 5 6 7]
 """
 import argparse, random, sys
 from pysat.solvers import Solver
