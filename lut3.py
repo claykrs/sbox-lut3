@@ -23,13 +23,16 @@ def columns(sbox, n, m):
     return [sum(((sbox[x] >> j) & 1) << x for x in range(1 << n)) for j in range(m)]
 
 
-def build(n, targets, k, pool=None, sym=True):
-    """CNF saying: k LUT3 gates over n inputs compute every target truth table. Returns (clauses, decode)."""
-    R = 1 << n
+def build(n, targets, k, pool=None, sym=True, depth=None, inputs=None, rows=None):
+    """CNF saying: k LUT3 gates over n inputs compute every target truth table, and, if depth is given, no
+    gate is more than depth gates from the inputs. Returns (clauses, decode). By default the inputs are the
+    n variables over all 2^n rows; inputs (truth tables over rows rows) replaces them, for resynthesizing
+    part of a larger circuit."""
+    R = rows if inputs else 1 << n
     N = n + k
     p = pool or IDPool()
     cl = []
-    inval = lambda a, r: (r >> a) & 1
+    inval = (lambda a, r: (inputs[a] >> r) & 1) if inputs else (lambda a, r: (r >> a) & 1)
     allt = list(itertools.combinations(range(N), 3))
     tidx = {t: i for i, t in enumerate(allt)}
     trip = [[t for t in allt if t[2] < n + i] for i in range(k)]
@@ -78,7 +81,20 @@ def build(n, targets, k, pool=None, sym=True):
             for r in range(R):
                 cl.append([-o, val(g, r) if (f >> r) & 1 else -val(g, r)])
         cl += CardEnc.equals(opts, 1, vpool=p, encoding=EncType.seqcounter).clauses
-    # symmetry breaking (all valid: they keep at least one minimum circuit)
+    if depth is not None:  # ('d', i, d): gate i is at most d gates deep; every gate is at most depth deep
+        assert depth >= 1, 'a depth bound counts gates, so it is at least 1'
+        dl = lambda i, d: p.id(('d', i, d))
+        for i in range(k):
+            cl.append([dl(i, depth)])
+            for t in trip[i]:
+                for a in t:
+                    if a < n:
+                        continue
+                    cl.append([-sel(i, t), -dl(i, 1)])
+                    for d in range(2, depth + 1):
+                        cl.append([-sel(i, t), -dl(i, d), dl(a - n, d - 1)])
+    # symmetry breaking (all valid: they keep at least one minimum circuit; removing an unused gate or
+    # swapping independent neighbours does not deepen any gate, so they stay valid under a depth bound)
     for i in range(k if sym else 0):
         g = n + i
         is_out = [out(j, g) for j in range(len(targets))]
@@ -134,9 +150,17 @@ def check(c, targets):
     return [v[g] for g in c['outputs']] == list(targets)
 
 
-def solve(n, targets, k, timeout=None, solver='cadical195'):
-    """Return circuit, False (UNSAT, i.e. no k-gate circuit), or None (timeout)."""
-    cl, decode = build(n, targets, k)
+def depth(c):
+    """Gates on the longest path from an input to an output (0 if every output is an input)."""
+    d = [0] * c['n']
+    for a, b, cc, _ in c['gates']:
+        d.append(1 + max(d[a], d[b], d[cc]))
+    return max(d[g] for g in c['outputs'])
+
+
+def solve(n, targets, k, timeout=None, solver='cadical195', depth_max=None):
+    """Return circuit, False (UNSAT, i.e. no k-gate circuit within depth_max), or None (timeout)."""
+    cl, decode = build(n, targets, k, depth=depth_max)
     with Solver(name=solver, bootstrap_with=cl) as s:
         timer = None
         if timeout:
@@ -151,6 +175,7 @@ def solve(n, targets, k, timeout=None, solver='cadical195'):
             return False
         c = decode(s.get_model())
         assert check(c, targets), 'decoded circuit fails its own check'
+        assert depth_max is None or depth(c) <= depth_max, 'decoded circuit is too deep'
         return c
 
 
