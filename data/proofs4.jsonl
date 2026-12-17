@@ -1,0 +1,221 @@
+{"name": "Piccolo", "min": 4, "method": "counting", "verified": true}
+{"name": "Piccolo-1", "min": 4, "method": "counting", "verified": true}
+{"name": "Prost", "min": 4, "method": "counting", "verified": true}
+{"name": "Skinny", "min": 4, "method": "counting", "verified": true}
+{"name": "LAC", "min": 5, "method": "sat+drup", "verified": true, "solve_s": 0.0, "check": "VERIFIED: unsatisfiable (5607 clauses, 460 lemmas checked, 203 deletions ignored)", "proof_mb": 0.01}
+{"name": "Luffa", "min": 6, "method": "sat+drup", "verified": true, "solve_s": 0.0, "check": "VERIFIED: unsatisfiable (11608 clauses, 1387 lemmas checked, 233 deletions ignored)", "proof_mb": 0.05}
+{"name": "Rectangle-1", "min": 6, "method": "sat+drup", "verified": true, "solve_s": 0.1, "check": "VERIFIED: unsatisfiable (11608 clauses, 5112 lemmas checked, 15201 deletions ignored)", "proof_mb": 0.58}
+{"name": "Rectangle", "min": 6, "method": "sat+drup", "verified": true, "solve_s": 0.1, "check": "VERIFIED: unsatisfiable (11608 clauses, 5598 lemmas checked, 2597 deletions ignored)", "proof_mb": 0.39}
+{"name": "Noekeon", "min": 6, "method": "sat+drup", "verified": true, "solve_s": 0.2, "check": "VERIFIED: unsatisfiable (11608 clauses, 9216 lemmas checked, 15721 deletions ignored)", "proof_mb": 0.76}
+{"name": "Hummingbird_2_S4", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.1, "check": "VERIFIED: unsatisfiable (21661 clauses, 119882 lemmas checked, 113665 deletions ignored)", "proof_mb": 11.46}
+{"name": "Hummingbird_2_S3", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.6, "check": "VERIFIED: unsatisfiable (21661 clauses, 123464 lemmas checked, 129298 deletions ignored)", "proof_mb": 12.56}
+{"name": "Hummingbird_1_S1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.9, "check": "VERIFIED: unsatisfiable (21661 clauses, 126083 lemmas checked, 125312 deletions ignored)", "proof_mb": 12.68}
+{"name": "TWINE", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.8, "check": "VERIFIED: unsatisfiable (21661 clauses, 137690 lemmas checked, 143419 deletions ignored)", "proof_mb": 12.97}
+{"name": "Iceberg_S0", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.4, "check": "VERIFIED: unsatisfiable (21661 clauses, 158501 lemmas checked, 153281 deletions ignored)", "proof_mb": 15.53}
+{"name": "Present", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.5, "check": "VERIFIED: unsatisfiable (21661 clauses, 158280 lemmas checked, 148091 deletions ignored)", "proof_mb": 14.7}
+{"name": "Minalpher", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 2.8, "check": "VERIFIED: unsatisfiable (21661 clauses, 102133 lemmas checked, 107811 deletions ignored)", "proof_mb": 10.06}
+{"name": "Lucifer_S0", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.8, "check": "VERIFIED: unsatisfiable (21661 clauses, 170605 lemmas checked, 175032 deletions ignored)", "proof_mb": 16.31}
+{"name": "Iceberg_S1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.9, "check": "VERIFIED: unsatisfiable (21661 clauses, 159341 lemmas checked, 150753 deletions ignored)", "proof_mb": 15.74}
+{"name": "Hummingbird_1_S1-1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 5.3, "check": "VERIFIED: unsatisfiable (21661 clauses, 174984 lemmas checked, 173880 deletions ignored)", "proof_mb": 17.84}
+{"name": "JH_S0", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.4, "check": "VERIFIED: unsatisfiable (21661 clauses, 126366 lemmas checked, 130502 deletions ignored)", "proof_mb": 12.19}
+{"name": "Present-1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.9, "check": "VERIFIED: unsatisfiable (21661 clauses, 170577 lemmas checked, 171392 deletions ignored)", "proof_mb": 16.52}
+{"name": "Hummingbird_2_S3-1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 3.6, "check": "VERIFIED: unsatisfiable (21661 clauses, 131651 lemmas checked, 134872 deletions ignored)", "proof_mb": 12.38}
+{"name": "DES_S1_2", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.2, "check": "VERIFIED: unsatisfiable (21661 clauses, 132721 lemmas checked, 139096 deletions ignored)", "proof_mb": 13.09}
+{"name": "DES_S1_0", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 4.6, "check": "VERIFIED: unsatisfiable (21661 clauses, 139608 lemmas checked, 145268 deletions ignored)", "proof_mb": 14.09}
+{"name": "Hummingbird_2_S4-1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 5.4, "check": "VERIFIED: unsatisfiable (21661 clauses, 148740 lemmas checked, 152962 deletions ignored)", "proof_mb": 14.23}
+{"name": "DES_S2_0", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 8.0, "check": "VERIFIED: unsatisfiable (21661 clauses, 210498 lemmas checked, 197782 deletions ignored)", "proof_mb": 22.9}
+{"name": "DES_S2_1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 7.9, "check": "VERIFIED: unsatisfiable (21661 clauses, 204833 lemmas checked, 211786 deletions ignored)", "proof_mb": 23.19}
+{"name": "DES_S2_3", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 6.2, "check": "VERIFIED: unsatisfiable (21661 clauses, 175847 lemmas checked, 181138 deletions ignored)", "proof_mb": 17.57}
+{"name": "DES_S2_2", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 8.0, "check": "VERIFIED: unsatisfiable (21661 clauses, 192173 lemmas checked, 193154 deletions ignored)", "proof_mb": 21.11}
+{"name": "PRINCE", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 9.5, "check": "VERIFIED: unsatisfiable (21661 clauses, 265306 lemmas checked, 268841 deletions ignored)", "proof_mb": 29.68}
+{"name": "DES_S3_2", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 8.4, "check": "VERIFIED: unsatisfiable (21661 clauses, 209937 lemmas checked, 226310 deletions ignored)", "proof_mb": 23.02}
+{"name": "DES_S3_3", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 11.6, "check": "VERIFIED: unsatisfiable (21661 clauses, 257676 lemmas checked, 248794 deletions ignored)", "proof_mb": 31.64}
+{"name": "DES_S1_1", "min": 7, "method": "sat+drup", "verified": true, "solve_s": 2.6, "check": "VERIFIED: unsatisfiable (21661 clauses, 84626 lemmas checked, 84441 deletions ignored)", "proof_mb": 7.71}
+{"name": "UDCIKMP11", "min": 4, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S0", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S1", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S2", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S3", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S4", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S5", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S6", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S7", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "LBlock_S8", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.4}
+{"name": "LBlock_S9", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Kuznyechik_nu1", "min": 5, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "MANTIS", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "GIFT", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Midori_Sb0", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Fox_S2", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "CS_cipher_G", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Serpent_type_S2", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Serpent_type_S17", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Optimal_S1", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Optimal_S8", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Num1_DL_22_0", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Num1_DL_22_1", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "Num1_DL_22_2", "min": 6, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 0.0}
+{"name": "DES_S5_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "DES_S3_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.4}
+{"name": "DES_S6_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.7}
+{"name": "DES_S5_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "DES_S6_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "DES_S7_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.6}
+{"name": "DES_S8_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "DES_S6_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "DES_S8_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "DES_S8_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.4}
+{"name": "Serpent_S0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "DES_S8_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "Serpent_S2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "Serpent_S1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.7}
+{"name": "DES_S7_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "DES_S7_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.9}
+{"name": "Serpent_S4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.3}
+{"name": "Serpent_S5", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.6}
+{"name": "Serpent_S6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Serpent_S1-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Serpent_S2-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.0}
+{"name": "Serpent_S0-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.3}
+{"name": "Serpent_S6-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "Serpent_S5-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.8}
+{"name": "DES_S6_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.5}
+{"name": "GOST_4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "Serpent_S4-1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.2}
+{"name": "GOST_7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "GOST_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "GOST_8", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.6}
+{"name": "Panda", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.0}
+{"name": "Luffa_v1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.4}
+{"name": "Qarma_sigma0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 6.0}
+{"name": "SC2000_4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.8}
+{"name": "Midori_Sb1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.8}
+{"name": "Qarma_sigma1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.7}
+{"name": "Anubis_S1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.6}
+{"name": "Qarma_sigma2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Anubis_S0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "Khazad_P", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "SMASH_256_S1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "Whirlpool_R", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "SMASH_256_S2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.0}
+{"name": "SMASH_256_S3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "Magma_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "Fox_S1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.8}
+{"name": "Magma_5", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 4.4}
+{"name": "Magma_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 4.1}
+{"name": "Magma_6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "CLEFIA_SS1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.8}
+{"name": "CLEFIA_SS3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "CLEFIA_SS0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.6}
+{"name": "Enocoro_S4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.0}
+{"name": "CLEFIA_SS2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Twofish_Q0_T1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.9}
+{"name": "Twofish_Q0_T0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "Twofish_Q0_T3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Twofish_Q1_T0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.3}
+{"name": "Twofish_Q1_T1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "Twofish_Q0_T2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Serpent_type_S0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.3}
+{"name": "Serpent_type_S1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "Serpent_type_S6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "Twofish_Q1_T3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Serpent_type_S7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Serpent_type_S10", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.5}
+{"name": "Serpent_type_S9", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Serpent_type_S11", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "Serpent_type_S12", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "Serpent_type_S14", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "Serpent_type_S8", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.3}
+{"name": "Serpent_type_S15", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "Serpent_type_S16", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.0}
+{"name": "Serpent_type_S19", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "Serpent_type_S18", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "BLAKE_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.3}
+{"name": "BLAKE_4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.6}
+{"name": "BLAKE_6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.6}
+{"name": "BLAKE_7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.5}
+{"name": "Twofish_Q1_T2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "BLAKE_9", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.3}
+{"name": "BLAKE_8", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "BLAKE_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.3}
+{"name": "GOST_IETF_5", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.1}
+{"name": "GOST_IETF_6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.8}
+{"name": "BLAKE_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "GOST_IETF_7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Optimal_S0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.5}
+{"name": "Optimal_S2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.8}
+{"name": "Optimal_S3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Optimal_S4", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "Optimal_S5", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.0}
+{"name": "Optimal_S6", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.0}
+{"name": "Optimal_S9", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.5}
+{"name": "BLAKE_5", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Optimal_S10", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.2}
+{"name": "Optimal_S11", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "Kuznyechik_sigma", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "Optimal_S13", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "Num1_DL_04_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.9}
+{"name": "Num1_DL_04_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.4}
+{"name": "Num1_DL_13_0", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.8}
+{"name": "Num1_DL_13_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.1}
+{"name": "Num1_DL_13_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.9}
+{"name": "Num1_DL_13_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.8}
+{"name": "Num1_DL_22_3", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 3.8}
+{"name": "Optimal_S12", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.2}
+{"name": "GOST_IETF_2", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 1.9}
+{"name": "GOST_IETF_1", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.6}
+{"name": "Optimal_S7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "Hummingbird_1_S2-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 88.5}
+{"name": "Hummingbird_1_S4", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 95.2}
+{"name": "Hummingbird_2_S1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 95.5}
+{"name": "Hummingbird_1_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 107.1}
+{"name": "Hummingbird_1_S2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 92.7}
+{"name": "Hummingbird_1_S4-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 85.8}
+{"name": "Hummingbird_1_S3-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 106.5}
+{"name": "Hummingbird_2_S1-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 105.7}
+{"name": "Hummingbird_2_S2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 108.4}
+{"name": "Lucifer_S1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 151.3}
+{"name": "Hummingbird_2_S2-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 99.5}
+{"name": "JH_S1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 184.0}
+{"name": "DES_S4_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 111.4}
+{"name": "DES_S4_2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 113.4}
+{"name": "DES_S4_0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 121.2}
+{"name": "DES_S4_1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 115.9}
+{"name": "DES_S3_0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 143.9}
+{"name": "DES_S5_2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 120.4}
+{"name": "DES_S1_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 227.8}
+{"name": "Serpent_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 116.9}
+{"name": "DES_S7_2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 151.0}
+{"name": "DES_S5_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 239.5}
+{"name": "Serpent_S7-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 131.6}
+{"name": "Serpent_S7", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 138.8}
+{"name": "Serpent_S3-1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 117.6}
+{"name": "GOST_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 176.1}
+{"name": "MIBS", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 133.9}
+{"name": "GOST_1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 202.2}
+{"name": "GOST_5", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 230.7}
+{"name": "GOST_6", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 210.1}
+{"name": "KLEIN", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 139.3}
+{"name": "Khazad_Q", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 169.2}
+{"name": "Whirlpool_E", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 219.3}
+{"name": "GOST2_1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 244.6}
+{"name": "Fox_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 197.3}
+{"name": "Magma_7", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 151.8}
+{"name": "Golden_S0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 119.3}
+{"name": "Golden_S1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 126.6}
+{"name": "Magma_4", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 172.3}
+{"name": "Golden_S2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 118.1}
+{"name": "Golden_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 120.2}
+{"name": "GOST2_2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 251.5}
+{"name": "Magma_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 171.0}
+{"name": "Serpent_type_S4", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 113.4}
+{"name": "Serpent_type_S5", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 126.8}
+{"name": "Serpent_type_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 129.7}
+{"name": "Serpent_type_S13", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 118.8}
+{"name": "GOST_IETF_4", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 155.4}
+{"name": "GOST_IETF_3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 198.0}
+{"name": "Magma_8", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 317.3}
+{"name": "mCrypton_S1", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 134.2}
+{"name": "mCrypton_S2", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 134.5}
+{"name": "GOST_IETF_8", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 202.0}
+{"name": "mCrypton_S0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 145.7}
