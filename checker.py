@@ -22,7 +22,7 @@ def refute(clauses, path, timeout):
         with open(path + '.drat', 'w') as f:
             f.write('\n'.join(s.get_proof()) + '\n')
     secs = time.time() - t0
-    out = subprocess.run([CHECKER, path + '.cnf', path + '.drat'], capture_output=True, text=True)
+    out = subprocess.run([CHECKER, path + '.cnf', path + '.drat'], capture_output=True, text=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))  # no console window per proof
     if out.returncode == 0:
         os.remove(path + '.drat')  # large, and reproducible from the .cnf
     return {'verified': out.returncode == 0, 'solve_s': round(secs, 1), 'check': out.stdout.strip()[:200]}

@@ -24,7 +24,7 @@ def one(name, k, plain):
 
 def launch(name, k, plain):
     args = [sys.executable, '-u', __file__, '--one', name, str(k)] + (['--plain'] if plain else [])
-    return subprocess.Popen(args, stdout=subprocess.PIPE, text=True), time.time()
+    return subprocess.Popen(args, stdout=subprocess.PIPE, text=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)), time.time()
 
 
 if __name__ == '__main__':
