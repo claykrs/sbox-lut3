@@ -19,7 +19,7 @@ machine-checked proof that one instruction fewer is impossible, and ready-to-pas
 | Minimum instruction counts | 4: 5 S-boxes · 5: 12 · 6: 16 · 7: 134 · 8: 58 |
 | Better than the best published count | Minalpher, SC2000_4, Khazad_P, GOST_IETF_1, Optimal_S7 (8 → 7 each) |
 | Published count contradicted | Serpent_type_S13: published 7, minimum is 8 ([below](#serpent_type_s13)) |
-| Optimal S-boxes that fit in 4 (all of them) | 7,667,712, in 52 classes ([below](#what-this-means)) |
+| Optimal S-boxes that fit in 4 (all of them) | 7,667,712, in 52 classes, all in affine classes G0, G2 or G8 ([below](#what-this-means)) |
 | Ascon (NIST SP 800-232) | **9** instructions; 8 is impossible |
 | Examples | PRESENT 7 · SKINNY 4 · GIFT 6 · PRINCE 7 · Midori Sb0 6 / Sb1 7 · Serpent S0 7 · Piccolo 4 |
 
@@ -45,6 +45,11 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   A complete search of every 4-instruction circuit (`enum_cost4.c`, seconds) finds all optimal S-boxes of
   cost 4: exactly 7,667,712, in 52 classes of 147,456 each under permuting and negating inputs and outputs,
   which keeps the cost. One representative per class is in [`data/optimal_cost4.csv`](data/optimal_cost4.csv).
+  They are not spread over the 16 affine classes of optimal S-boxes (Leander and Poschmann): 8 classes lie
+  in G0, 8 in G2 and 36 in G8, the class of SKINNY and Piccolo. All have exactly 3 quadratic components and
+  branch number 2, so **an optimal S-box from any other affine class, or with branch number 3, needs at
+  least 5 instructions.** PRESENT (G1) and PRINCE (G13) could not have been made cheaper by the choice of
+  S-box within their class.
   **So a cipher designer can have best-possible security and the lowest possible cost at the same time,
   but it has to be chosen on purpose.** `lut3.py` finds the exact cost of a 4-bit S-box in seconds, so it
   can serve as a filter when searching for new S-boxes.
@@ -59,8 +64,7 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   for bitsliced CUDA ciphers and for GPU key search. *Not yet run on a GPU.*
 
 Open questions this leaves:
-- How the 52 cost-4 classes spread over the 16 affine classes of optimal S-boxes (Leander and Poschmann),
-  and which of them also have good secondary properties (fixed points, branch number, cycle structure).
+- The same complete list for cost 5, which would give the cheapest S-box in every affine class.
 - Exact minima for 6- and 8-bit S-boxes (DES, AES): this encoding does not reach them, and their lower
   bounds are open.
 - A depth-optimal version, for latency-bound code.
@@ -91,7 +95,10 @@ under a stricter model, in which counts can only be higher or equal, so every im
   minutes) it gives the same 52 classes. `check_cost4.py` confirms each representative is optimal and has a
   4-instruction circuit found again by the SAT solver, and that among the 156 optimal S-boxes in the list
   exactly the 5 with a proved minimum of 4 fall in these classes. This is exhaustive search, not a
-  checked certificate.
+  checked certificate. The affine classes come from `affine_class.c`, a brute-force test over all 322,560
+  affine input maps. `classify_cost4.py` checks that the 16 references in `data/affine_classes4.csv` are
+  optimal and pairwise inequivalent, and that every listed optimal S-box falls in exactly one. Their
+  G-numbering follows Leander and Poschmann's table as transcribed; it was not checked against the paper.
 - **The encoding never rules out a real circuit.** `test_encoding.py` plants random circuits of k gates and
   requires the solver to find one at k, with and without symmetry breaking (440 circuits, 0 failures).
 
@@ -136,6 +143,7 @@ python test_encoding.py                  # soundness test of the encoding
 python gen_kernels.py data/circuits4.jsonl data/ascon.json  # regenerate kernels/
 cc -O2 -o build/enum_cost4 enum_cost4.c && build/enum_cost4 > data/optimal_cost4.csv   # all optimal S-boxes of cost 4
 python check_cost4.py                    # check them against the SAT solver and data/circuits4.jsonl
+python classify_cost4.py                 # add affine class and branch numbers to data/optimal_cost4.csv
 ```
 
 Every long-running script can be resumed: rerunning one skips work already in its output file. Proof files
@@ -155,9 +163,11 @@ from its CNF.
 | `test_encoding.py` | Planted-circuit soundness test |
 | `gen_kernels.py` | Generates `kernels/` from the circuits |
 | `enum_cost4.c`, `check_cost4.py` | Every optimal 4-bit S-box of cost 4, and its cross-check |
+| `affine_class.c`, `classify_cost4.py` | Affine class (G0..G15) and branch numbers of each cost-4 class |
 | `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. 2023, count from sboxgates |
 | `data/circuits4.jsonl`, `data/ascon.json` | Minimum and circuit per S-box (circuit format in `lut3.py`) |
-| `data/optimal_cost4.csv` | One representative per class of optimal S-boxes of cost 4, and the class size |
+| `data/optimal_cost4.csv` | One representative per class of optimal S-boxes of cost 4: class size, affine class, quadratic components, branch numbers |
+| `data/affine_classes4.csv` | One representative of each of the 16 affine classes of optimal 4-bit S-boxes |
 | `data/proofs4.jsonl` | Proof method and verdict per S-box |
 | `data/cubes/` | Per-cube proof logs: every cube's verdict and checker output |
 
