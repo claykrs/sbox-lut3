@@ -1,8 +1,11 @@
 //! Forward DRUP checker: rupcheck <formula.cnf> <proof.drat>
 //! Every added lemma must follow from the clauses so far by unit propagation (RUP), and the proof
-//! must end in a top-level conflict. Deletions are ignored, which is sound (only adds implied clauses).
+//! must end in a top-level conflict. Deletions are applied (a lemma checked against fewer clauses is still implied,
+//! and top-level assignments a deleted clause produced stay: they were implied when made); a deletion that names
+//! no live clause is ignored. Both choices are sound.
 //! Lemmas that need RAT are rejected, so a pass means the formula is unsatisfiable.
 //! Exit code 0 = refutation verified, 1 = proof rejected.
+use std::collections::HashMap;
 use std::fs;
 
 struct Db {
@@ -12,6 +15,17 @@ struct Db {
     val: Vec<i8>,             // by var: 0 unassigned, 1 true, -1 false
     trail: Vec<i32>,
     qhead: usize,
+    dead: Vec<bool>,                  // by clause id
+    ids: HashMap<u64, Vec<usize>>,    // hash of the sorted clause -> live clause ids
+}
+
+fn key(c: &[i32]) -> (u64, Vec<i32>) {
+    let mut s = c.to_vec();
+    s.sort_unstable();
+    s.dedup();
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &l in &s { h = (h ^ (l as u32 as u64)).wrapping_mul(0x100000001b3); }
+    (h, s)
 }
 
 fn code(l: i32) -> usize { (l.unsigned_abs() as usize) * 2 + (l < 0) as usize }
@@ -35,6 +49,8 @@ impl Db {
             if c.len() == 1 { return true; }
         }
         let id = self.start.len() - 1;
+        self.ids.entry(key(&c).0).or_default().push(id);
+        self.dead.push(false);
         self.lits.extend_from_slice(&c);
         self.start.push(self.lits.len());
         self.watch[code(-c[0])].push(id);
@@ -52,6 +68,7 @@ impl Db {
             let mut conflict = false;
             while i < ws.len() {
                 let cid = ws[i];
+                if self.dead[cid] { ws.swap_remove(i); continue; }
                 let (s, e) = (self.start[cid], self.start[cid + 1]);
                 if self.lits[s] == -l { self.lits.swap(s, s + 1); }
                 let other = self.lits[s];
@@ -105,13 +122,25 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let f = clauses(&fs::read_to_string(&a[1]).expect("read cnf"), false);
     let p = clauses(&fs::read_to_string(&a[2]).expect("read proof"), true);
-    let mut db = Db { lits: vec![], start: vec![0], watch: vec![], val: vec![0], trail: vec![], qhead: 0 };
+    let mut db = Db { lits: vec![], start: vec![0], watch: vec![], val: vec![0], trail: vec![], qhead: 0,
+                      dead: vec![], ids: HashMap::new() };
     let mut done = false;
     for (_, c) in &f { if !db.add(c) || db.propagate() { done = true; break; } }
-    let (mut checked, mut ignored) = (0usize, 0usize);
+    let (mut checked, mut deleted, mut ignored) = (0usize, 0usize, 0usize);
     if !done {
         for (del, c) in &p {
-            if *del { ignored += 1; continue; }
+            if *del {
+                let (h, s) = key(c);
+                let hit = db.ids.get(&h).and_then(|v| v.iter().position(|&id| {
+                    let (a, b) = (db.start[id], db.start[id + 1]);
+                    key(&db.lits[a..b]).1 == s
+                }));
+                match hit {
+                    Some(pos) => { let id = db.ids.get_mut(&h).unwrap().swap_remove(pos); db.dead[id] = true; deleted += 1; }
+                    None => ignored += 1,
+                }
+                continue;
+            }
             for &l in c { db.grow(l); }
             let n = db.trail.len();
             let mut ok = c.iter().any(|&l| db.value(l) == 1);
@@ -126,7 +155,7 @@ fn main() {
         }
     }
     if done {
-        println!("VERIFIED: unsatisfiable ({} clauses, {} lemmas checked, {} deletions ignored)", f.len(), checked, ignored);
+        println!("VERIFIED: unsatisfiable ({} clauses, {} lemmas checked, {} deletions applied, {} ignored)", f.len(), checked, deleted, ignored);
     } else {
         println!("REJECTED: proof ends without a conflict");
         std::process::exit(1);
