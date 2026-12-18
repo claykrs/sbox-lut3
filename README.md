@@ -26,8 +26,8 @@ machine-checked proof that one instruction fewer is impossible, and ready-to-pas
 Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status: [`data/proofs4.jsonl`](data/proofs4.jsonl).
 
 **Status (2026-12-17):** all 225 4-bit minima have checked proofs. Serpent_type_S13 is also proved without
-symmetry breaking (40 of 40 cubes checked). Still running: Ascon without symmetry breaking (187 of 200 cubes
-checked so far) and the depth of PRINCE ([latency](#latency)). This line is updated when they finish.
+symmetry breaking (40 of 40 cubes checked), and so is Ascon (200 of 200 cubes checked). The depth results
+cover all 226 ([latency](#latency)).
 
 ## What this means
 
@@ -75,12 +75,12 @@ of a circuit of depth at most D, down to the smallest possible depth, and stops 
 reached. Every "one instruction fewer is impossible at depth D" claim is a checked refutation with symmetry
 breaking (proved\*, as below). Per-S-box results, with a circuit for every point: [`data/depth4.jsonl`](data/depth4.jsonl).
 
-**Status (2026-12-17):** 225 of 226 done (all but PRINCE), every point checked.
+**Status (2026-12-17):** all 226 done, every point checked.
 
 - Every S-box here can be computed at depth 2, the least possible: each has an output that depends on 4 or
   more inputs, which one 3-input instruction cannot compute.
-- At depth 2, 63 of the 225 still reach their size minimum (SKINNY, Piccolo, Midori Sb0 and Sb1, Noekeon among
-  them). 156 need one instruction more, 5 need two, and Piccolo-1 needs three (7 at depth 2, 5 at depth 3, 4 at depth 4).
+- At depth 2, 63 of the 226 still reach their size minimum (SKINNY, Piccolo, Midori Sb0 and Sb1, Noekeon among
+  them). 157 need one instruction more, 5 need two, and Piccolo-1 needs three (7 at depth 2, 5 at depth 3, 4 at depth 4).
 - Reaching the size minimum can take a much deeper circuit: GOST_IETF_1 needs 8 instructions at every depth
   up to 6, and 7 only at depth 7. Minalpher needs 9 at depth 2, 8 at depth 3 and 7 at depth 6.
 
@@ -89,6 +89,7 @@ breaking (proved\*, as below). Per-S-box results, with a circuit for every point
 | PRESENT | 7 | 8, 7 |
 | GIFT | 6 | 7, 6 |
 | Serpent S0 | 7 | 8, 7 |
+| PRINCE | 7 | 8, 8, 8, 7 |
 | RECTANGLE | 6 | 7, 6 |
 | Midori Sb0 | 6 | 6 |
 | SKINNY | 4 | 4 |
@@ -109,9 +110,9 @@ The 8 DES S-boxes (6 inputs, 4 outputs) are far beyond exact search. `des.py` wr
 | | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
 |---|---|---|---|---|---|---|---|---|
 | Best known circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
-| Checked lower bound | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+| Checked lower bound | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 
-**Status (2026-12-17):** higher bounds and shorter circuits (`des_improve.py`, window resynthesis) are queued and start when the depth run finishes.
+**Status (2026-12-17):** k = 8 refutations and shorter circuits (`des_improve.py`, window resynthesis) are running; no shorter circuit yet.
 
 ## Cost model
 
@@ -128,12 +129,12 @@ under a stricter model, in which counts can only be higher or equal, so every im
   is checked by our own checker (`rupcheck/`, Rust). The `method` field in `data/proofs4.jsonl` gives the strength:
   - `counting` (4 S-boxes): the trivial bound. Each distinct output needs its own instruction.
   - `sat+drup` (29): plain encoding, no assumptions beyond the encoding itself.
-  - `sat+drup+sym` (the rest, Ascon, and every depth bound; marked proved\*): the encoding also has symmetry-breaking clauses
+  - `sat+drup+sym` (the rest, Ascon's first proof, and every depth bound; marked proved\*): the encoding also has symmetry-breaking clauses
     (gate order, normalised inner gates, no unused gates). The large cases are split into cubes on the
     inputs of the first two gates. These proofs hold *given* that symmetry breaking keeps at least one
     minimum circuit. The argument is in `lut3.build`, and `test_encoding.py` tests it, but the checked
     certificate does not cover it. A rerun without symmetry breaking removes this assumption: done for
-    Serpent_type_S13, running for Ascon.
+    Serpent_type_S13 and for Ascon (`data/cubes/ascon_k8.jsonl`, 200 of 200 cubes).
 - **The 52 cost-4 classes are all of them.** `enum_cost4.c` walks every 4-instruction circuit; its only
   pruning drops partial circuits with a component that is unbalanced or has a Walsh coefficient above 8,
   which no optimal S-box has. Rerun without fixing the first instruction by symmetry (`-DNO_SYM`, about 5

@@ -22,3 +22,11 @@
 {"name": "DES_S1", "k": 6, "method": "sat+drup+sym", "verified": true, "solve_s": 4.8, "check": "VERIFIED: unsatisfiable (165741 clauses, 23857 lemmas checked, 66693 deletions ignored)"}
 {"name": "DES_S7", "k": 6, "method": "sat+drup+sym", "verified": true, "solve_s": 5.3, "check": "VERIFIED: unsatisfiable (165741 clauses, 25850 lemmas checked, 53971 deletions ignored)"}
 {"name": "DES_S5", "k": 6, "method": "sat+drup+sym", "verified": true, "solve_s": 8.8, "check": "VERIFIED: unsatisfiable (165741 clauses, 29279 lemmas checked, 35523 deletions ignored)"}
+{"name": "DES_S3", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 58.8, "check": "VERIFIED: unsatisfiable (272358 clauses, 667030 lemmas checked, 738999 deletions applied, 0 ignored)"}
+{"name": "DES_S1", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 83.7, "check": "VERIFIED: unsatisfiable (272358 clauses, 757876 lemmas checked, 808385 deletions applied, 0 ignored)"}
+{"name": "DES_S4", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 81.0, "check": "VERIFIED: unsatisfiable (272358 clauses, 605518 lemmas checked, 645274 deletions applied, 0 ignored)"}
+{"name": "DES_S2", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 100.2, "check": "VERIFIED: unsatisfiable (272358 clauses, 908575 lemmas checked, 994200 deletions applied, 0 ignored)"}
+{"name": "DES_S5", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 66.9, "check": "VERIFIED: unsatisfiable (272358 clauses, 739850 lemmas checked, 789619 deletions applied, 0 ignored)"}
+{"name": "DES_S7", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 95.1, "check": "VERIFIED: unsatisfiable (272358 clauses, 825475 lemmas checked, 916116 deletions applied, 0 ignored)"}
+{"name": "DES_S6", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 96.2, "check": "VERIFIED: unsatisfiable (272358 clauses, 755924 lemmas checked, 775860 deletions applied, 0 ignored)"}
+{"name": "DES_S8", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 58.7, "check": "VERIFIED: unsatisfiable (272358 clauses, 763968 lemmas checked, 863173 deletions applied, 0 ignored)"}
