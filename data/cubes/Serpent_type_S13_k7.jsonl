@@ -5,3 +5,36 @@
 {"cube": "Serpent_type_S13_k7/cube_0_6", "verified": true, "solve_s": 28.3, "check": "VERIFIED: unsatisfiable (37328 clauses, 691784 lemmas checked, 683923 deletions ignored)"}
 {"cube": "Serpent_type_S13_k7/cube_0_7", "verified": true, "solve_s": 10.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 325347 lemmas checked, 323192 deletions ignored)"}
 {"cube": "Serpent_type_S13_k7/cube_0_5", "verified": true, "solve_s": 49.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 1002393 lemmas checked, 1014070 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_0_9", "verified": true, "solve_s": 63.1, "check": "VERIFIED: unsatisfiable (37328 clauses, 1014115 lemmas checked, 990605 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_0_8", "verified": true, "solve_s": 83.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 1194536 lemmas checked, 1143913 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_0", "verified": true, "solve_s": 31.0, "check": "VERIFIED: unsatisfiable (37328 clauses, 775880 lemmas checked, 757990 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_1", "verified": true, "solve_s": 29.4, "check": "VERIFIED: unsatisfiable (37328 clauses, 731046 lemmas checked, 740180 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_2", "verified": true, "solve_s": 21.5, "check": "VERIFIED: unsatisfiable (37328 clauses, 541957 lemmas checked, 540814 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_0_3", "verified": true, "solve_s": 98.3, "check": "VERIFIED: unsatisfiable (37328 clauses, 1380639 lemmas checked, 1397163 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_5", "verified": true, "solve_s": 27.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 592523 lemmas checked, 584470 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_6", "verified": true, "solve_s": 31.0, "check": "VERIFIED: unsatisfiable (37328 clauses, 773538 lemmas checked, 760219 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_4", "verified": true, "solve_s": 60.3, "check": "VERIFIED: unsatisfiable (37328 clauses, 1132028 lemmas checked, 1136743 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_8", "verified": true, "solve_s": 15.8, "check": "VERIFIED: unsatisfiable (37328 clauses, 425119 lemmas checked, 431978 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_3", "verified": true, "solve_s": 57.7, "check": "VERIFIED: unsatisfiable (37328 clauses, 1247890 lemmas checked, 1272487 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_7", "verified": true, "solve_s": 42.5, "check": "VERIFIED: unsatisfiable (37328 clauses, 937656 lemmas checked, 940744 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_1_9", "verified": true, "solve_s": 45.2, "check": "VERIFIED: unsatisfiable (37328 clauses, 1001101 lemmas checked, 984422 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_1", "verified": true, "solve_s": 46.8, "check": "VERIFIED: unsatisfiable (37328 clauses, 1059956 lemmas checked, 1019771 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_0", "verified": true, "solve_s": 64.6, "check": "VERIFIED: unsatisfiable (37328 clauses, 1316634 lemmas checked, 1277540 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_3", "verified": true, "solve_s": 43.1, "check": "VERIFIED: unsatisfiable (37328 clauses, 974140 lemmas checked, 955306 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_5", "verified": true, "solve_s": 73.4, "check": "VERIFIED: unsatisfiable (37328 clauses, 662828 lemmas checked, 644342 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_4", "verified": true, "solve_s": 37.7, "check": "VERIFIED: unsatisfiable (37328 clauses, 878416 lemmas checked, 864843 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_6", "verified": true, "solve_s": 151.4, "check": "VERIFIED: unsatisfiable (37328 clauses, 1115213 lemmas checked, 1129146 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_2", "verified": true, "solve_s": 86.4, "check": "VERIFIED: unsatisfiable (37328 clauses, 1641680 lemmas checked, 1656410 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_9", "verified": true, "solve_s": 20.5, "check": "VERIFIED: unsatisfiable (37328 clauses, 558444 lemmas checked, 572874 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_0", "verified": true, "solve_s": 30.2, "check": "VERIFIED: unsatisfiable (37328 clauses, 691123 lemmas checked, 719636 deletions ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_1", "verified": true, "solve_s": 35.0, "check": "VERIFIED (re-checked 2026-12-17 with rupcheck applying deletions; first check was killed)"}
+{"cube": "Serpent_type_S13_k7/cube_2_8", "verified": true, "solve_s": 124.9, "check": "VERIFIED (re-checked 2026-12-17 with rupcheck applying deletions; first check was killed)"}
+{"cube": "Serpent_type_S13_k7/cube_3_2", "verified": true, "solve_s": 42.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 811740 lemmas checked, 764611 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_3", "verified": true, "solve_s": 58.7, "check": "VERIFIED: unsatisfiable (37328 clauses, 1089997 lemmas checked, 1105394 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_4", "verified": true, "solve_s": 50.2, "check": "VERIFIED: unsatisfiable (37328 clauses, 964049 lemmas checked, 971402 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_2_7", "verified": true, "solve_s": 154.5, "check": "VERIFIED: unsatisfiable (37328 clauses, 1997662 lemmas checked, 2019608 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_6", "verified": true, "solve_s": 29.0, "check": "VERIFIED: unsatisfiable (37328 clauses, 653148 lemmas checked, 668590 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_7", "verified": true, "solve_s": 12.9, "check": "VERIFIED: unsatisfiable (37328 clauses, 374220 lemmas checked, 385216 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_5", "verified": true, "solve_s": 61.8, "check": "VERIFIED: unsatisfiable (37328 clauses, 1136337 lemmas checked, 1162635 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_8", "verified": true, "solve_s": 8.7, "check": "VERIFIED: unsatisfiable (37328 clauses, 286986 lemmas checked, 300392 deletions applied, 0 ignored)"}
+{"cube": "Serpent_type_S13_k7/cube_3_9", "verified": true, "solve_s": 12.6, "check": "VERIFIED: unsatisfiable (37328 clauses, 380612 lemmas checked, 369695 deletions applied, 0 ignored)"}

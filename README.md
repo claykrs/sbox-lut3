@@ -25,9 +25,9 @@ machine-checked proof that one instruction fewer is impossible, and ready-to-pas
 
 Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status: [`data/proofs4.jsonl`](data/proofs4.jsonl).
 
-**Status (2026-12-16):** 223 of 225 4-bit minima have checked proofs (Optimal_S14 and Kuznyechik_nu0 are
-running). Also running: a second, independent check of Serpent_type_S13 and an Ascon proof without symmetry
-breaking. This line is updated when they finish.
+**Status (2026-12-17):** all 225 4-bit minima have checked proofs. Serpent_type_S13 is also proved without
+symmetry breaking (40 of 40 cubes checked). Still running: Ascon without symmetry breaking (187 of 200 cubes
+checked so far) and the depth of PRINCE ([latency](#latency)). This line is updated when they finish.
 
 ## What this means
 
@@ -37,7 +37,7 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   than k logic instructions.** The kernels here are optimal for instruction count, and searching for shorter
   ones is pointless. Each kernel evaluates 512 S-boxes (AVX-512) or 32 S-boxes (one GPU thread) at once:
   PRESENT costs 7 instructions per 512 S-box lookups. *Not covered:* moving data into bitsliced form, and
-  latency. A shortest circuit is not always the one with the shortest dependency chain.
+  latency. A shortest circuit is not always the one with the shortest dependency chain ([latency](#latency)).
 - **If an S-box is cryptographically optimal (a bijection with differential uniformity 4 and linearity 8),
   then it needs at least 4 instructions.** Each of its 4 output bits is a distinct nonlinear function, so
   each needs an instruction of its own. That bound is reached: SKINNY, Piccolo, PRoST, UDCIKMP11 and
@@ -64,9 +64,54 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
 
 Open questions this leaves:
 - The same complete list for cost 5, which would give the cheapest S-box in every affine class.
-- Exact minima for 6- and 8-bit S-boxes (DES, AES): this encoding does not reach them, and their lower
-  bounds are open.
-- A depth-optimal version, for latency-bound code.
+- Exact minima for 6- and 8-bit S-boxes (DES, AES): this encoding does not reach them. For DES the gap
+  is wide ([below](#des)).
+
+## Latency
+
+Depth is the number of instructions on the longest path from an input to an output; it bounds latency when
+there is enough parallel hardware. `find_depth.py` finds, for each depth bound D, the fewest instructions
+of a circuit of depth at most D, down to the smallest possible depth, and stops once the size minimum is
+reached. Every "one instruction fewer is impossible at depth D" claim is a checked refutation with symmetry
+breaking (proved\*, as below). Per-S-box results, with a circuit for every point: [`data/depth4.jsonl`](data/depth4.jsonl).
+
+**Status (2026-12-17):** 225 of 226 done (all but PRINCE), every point checked.
+
+- Every S-box here can be computed at depth 2, the least possible: each has an output that depends on 4 or
+  more inputs, which one 3-input instruction cannot compute.
+- At depth 2, 63 of the 225 still reach their size minimum (SKINNY, Piccolo, Midori Sb0 and Sb1, Noekeon among
+  them). 156 need one instruction more, 5 need two, and Piccolo-1 needs three (7 at depth 2, 5 at depth 3, 4 at depth 4).
+- Reaching the size minimum can take a much deeper circuit: GOST_IETF_1 needs 8 instructions at every depth
+  up to 6, and 7 only at depth 7. Minalpher needs 9 at depth 2, 8 at depth 3 and 7 at depth 6.
+
+| S-box | Size minimum | Fewest instructions at depth 2, 3, ... (until the minimum) |
+|---|---|---|
+| PRESENT | 7 | 8, 7 |
+| GIFT | 6 | 7, 6 |
+| Serpent S0 | 7 | 8, 7 |
+| RECTANGLE | 6 | 7, 6 |
+| Midori Sb0 | 6 | 6 |
+| SKINNY | 4 | 4 |
+| Ascon (5-bit) | 9 | 10, 9 |
+| Minalpher | 7 | 9, 8, 8, 8, 7 |
+| GOST_IETF_1 | 7 | 8, 8, 8, 8, 8, 7 |
+
+So for a latency-bound implementation, one extra instruction usually buys the shortest dependency chain.
+
+## DES
+
+The 8 DES S-boxes (6 inputs, 4 outputs) are far beyond exact search. `des.py` writes their tables
+([`data/des_sboxes.csv`](data/des_sboxes.csv)) and checks the best known LOP3 circuits, from hashcat
+(DeepLearningJohnDoe 2015), against them: [`data/des_circuits.jsonl`](data/des_circuits.jsonl).
+`des_bounds.py` refutes k instructions for k = 4, 5, ... with checked proofs (proved\*):
+[`data/des_bounds.jsonl`](data/des_bounds.jsonl).
+
+| | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
+|---|---|---|---|---|---|---|---|---|
+| Best known circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
+| Checked lower bound | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+
+**Status (2026-12-17):** higher bounds and shorter circuits (`des_improve.py`, window resynthesis) are queued and start when the depth run finishes.
 
 ## Cost model
 
@@ -83,11 +128,12 @@ under a stricter model, in which counts can only be higher or equal, so every im
   is checked by our own checker (`rupcheck/`, Rust). The `method` field in `data/proofs4.jsonl` gives the strength:
   - `counting` (4 S-boxes): the trivial bound. Each distinct output needs its own instruction.
   - `sat+drup` (29): plain encoding, no assumptions beyond the encoding itself.
-  - `sat+drup+sym` (the rest, and Ascon; marked proved\*): the encoding also has symmetry-breaking clauses
+  - `sat+drup+sym` (the rest, Ascon, and every depth bound; marked proved\*): the encoding also has symmetry-breaking clauses
     (gate order, normalised inner gates, no unused gates). The large cases are split into cubes on the
     inputs of the first two gates. These proofs hold *given* that symmetry breaking keeps at least one
     minimum circuit. The argument is in `lut3.build`, and `test_encoding.py` tests it, but the checked
-    certificate does not cover it. The Ascon rerun without symmetry breaking removes this assumption for Ascon.
+    certificate does not cover it. A rerun without symmetry breaking removes this assumption: done for
+    Serpent_type_S13, running for Ascon.
 - **The 52 cost-4 classes are all of them.** `enum_cost4.c` walks every 4-instruction circuit; its only
   pruning drops partial circuits with a component that is unbalanced or has a Walsh coefficient above 8,
   which no optimal S-box has. Rerun without fixing the first instruction by symmetry (`-DNO_SYM`, about 5
@@ -106,7 +152,8 @@ under a stricter model, in which counts can only be higher or equal, so every im
 Sovyn et al. list 7 ternary instructions for `03586fa179e4bcd2` (Serpent-type S13), and their output vectors
 (`7668_6d34_9572_53a6`) match ours. Our exact search refutes every 7-instruction circuit, under a cost model
 at least as permissive as theirs. So unless both our search and our checker are wrong, the minimum is 8. A
-second check, cube-split and with symmetry breaking, is in [`data/cubes/Serpent_type_S13_k7.jsonl`](data/cubes).
+second check, cube-split and *without* symmetry breaking (40 of 40 cubes checked), is in
+[`data/cubes/Serpent_type_S13_k7.jsonl`](data/cubes), so this result does not depend on the symmetry-breaking argument.
 
 ## Use the kernels
 
@@ -143,6 +190,7 @@ python gen_kernels.py data/circuits4.jsonl data/ascon.json  # regenerate kernels
 cc -O2 -o build/enum_cost4 enum_cost4.c && build/enum_cost4 > data/optimal_cost4.csv   # all optimal S-boxes of cost 4
 python check_cost4.py                    # check them against the SAT solver and data/circuits4.jsonl
 python classify_cost4.py                 # add affine class and branch numbers to data/optimal_cost4.csv
+python find_depth.py                     # fewest instructions per depth bound  -> data/depth4.jsonl
 ```
 
 Every long-running script can be resumed: rerunning one skips work already in its output file. Proof files
@@ -162,6 +210,8 @@ from its CNF.
 | `test_encoding.py` | Planted-circuit soundness test |
 | `gen_kernels.py` | Generates `kernels/` from the circuits |
 | `enum_cost4.c`, `check_cost4.py` | Every optimal 4-bit S-box of cost 4, and its cross-check |
+| `find_depth.py`, `data/depth4.jsonl` | Fewest instructions at each depth bound, with checked refutations |
+| `des.py`, `des_bounds.py`, `des_improve.py` | DES: tables and baseline check; checked lower bounds; window resynthesis |
 | `affine_class.c`, `classify_cost4.py` | Affine class (G0..G15) and branch numbers of each cost-4 class |
 | `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. 2023, count from sboxgates |
 | `data/circuits4.jsonl`, `data/ascon.json` | Minimum and circuit per S-box (circuit format in `lut3.py`) |

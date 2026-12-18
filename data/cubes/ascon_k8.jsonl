@@ -1,3 +1,191 @@
 {"cube": "ascon_k8/cube_0_3", "verified": true, "solve_s": 21.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 377065 lemmas checked, 410153 deletions ignored)"}
 {"cube": "ascon_k8/cube_0_0", "verified": true, "solve_s": 23.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 367018 lemmas checked, 385970 deletions ignored)"}
 {"cube": "ascon_k8/cube_0_5", "verified": true, "solve_s": 49.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 704664 lemmas checked, 766223 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_4", "verified": true, "solve_s": 62.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 746687 lemmas checked, 677899 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_6", "verified": true, "solve_s": 54.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 753477 lemmas checked, 849241 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_1", "verified": true, "solve_s": 77.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 893391 lemmas checked, 995101 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_2", "verified": true, "solve_s": 96.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 977634 lemmas checked, 930294 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_12", "verified": true, "solve_s": 23.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 478301 lemmas checked, 527171 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_11", "verified": true, "solve_s": 65.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 807614 lemmas checked, 841843 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_10", "verified": true, "solve_s": 90.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 989251 lemmas checked, 990877 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_15", "verified": true, "solve_s": 63.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 903589 lemmas checked, 897864 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_13", "verified": true, "solve_s": 78.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1004959 lemmas checked, 967038 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_16", "verified": true, "solve_s": 57.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 846856 lemmas checked, 844765 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_8", "verified": true, "solve_s": 157.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1412680 lemmas checked, 1321686 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_17", "verified": true, "solve_s": 141.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1418005 lemmas checked, 1400310 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_0", "verified": true, "solve_s": 93.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1221754 lemmas checked, 1235348 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_1", "verified": true, "solve_s": 75.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1045138 lemmas checked, 1009197 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_18", "verified": true, "solve_s": 164.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1781162 lemmas checked, 1837180 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_14", "verified": true, "solve_s": 197.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 2078848 lemmas checked, 2077230 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_3", "verified": true, "solve_s": 99.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 1156204 lemmas checked, 1138683 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_2", "verified": true, "solve_s": 108.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 1307366 lemmas checked, 1265600 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_5", "verified": true, "solve_s": 174.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1113923 lemmas checked, 1145906 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_4", "verified": true, "solve_s": 230.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1174944 lemmas checked, 1170461 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_8", "verified": true, "solve_s": 65.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 774868 lemmas checked, 760066 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_7", "verified": true, "solve_s": 379.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 2539696 lemmas checked, 2581522 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_7", "verified": true, "solve_s": 110.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1137586 lemmas checked, 1168664 deletions ignored)"}
+{"cube": "ascon_k8/cube_0_9", "verified": true, "solve_s": 358.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2594398 lemmas checked, 2614600 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_9", "verified": true, "solve_s": 126.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1147088 lemmas checked, 1133234 deletions ignored)"}
+{"cube": "ascon_k8/cube_1_13", "verified": false, "solve_s": 275.7, "check": ""}
+{"cube": "ascon_k8/cube_1_11", "verified": false, "solve_s": 175.1, "check": ""}
+{"cube": "ascon_k8/cube_1_10", "verified": false, "solve_s": 250.6, "check": ""}
+{"cube": "ascon_k8/cube_1_12", "verified": false, "solve_s": 265.3, "check": ""}
+{"cube": "ascon_k8/cube_1_6", "verified": true, "solve_s": 249.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 2144559 lemmas checked, 2168673 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_0_19", "verified": true, "solve_s": 334.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 2552366 lemmas checked, 2513219 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_10", "verified": true, "solve_s": 213.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1980528 lemmas checked, 1994802 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_11", "verified": true, "solve_s": 148.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1560422 lemmas checked, 1444969 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_12", "verified": true, "solve_s": 226.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 2404679 lemmas checked, 2372505 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_13", "verified": true, "solve_s": 263.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 2562569 lemmas checked, 2669078 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_14", "verified": true, "solve_s": 125.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1497010 lemmas checked, 1574358 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_15", "verified": true, "solve_s": 79.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1048666 lemmas checked, 1072010 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_16", "verified": true, "solve_s": 327.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 2604486 lemmas checked, 2571479 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_17", "verified": true, "solve_s": 322.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 2605508 lemmas checked, 2492210 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_18", "verified": true, "solve_s": 326.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 2663930 lemmas checked, 2601732 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_0", "verified": true, "solve_s": 74.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 983531 lemmas checked, 1031095 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_1", "verified": true, "solve_s": 110.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1195516 lemmas checked, 1181762 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_2", "verified": true, "solve_s": 62.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 868143 lemmas checked, 898490 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_1_19", "verified": true, "solve_s": 516.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 3361292 lemmas checked, 3269930 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_3", "verified": true, "solve_s": 62.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 864850 lemmas checked, 888183 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_4", "verified": true, "solve_s": 84.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 1034389 lemmas checked, 1045930 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_5", "verified": true, "solve_s": 60.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 874689 lemmas checked, 846364 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_6", "verified": true, "solve_s": 61.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 931926 lemmas checked, 904731 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_7", "verified": true, "solve_s": 165.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 1596967 lemmas checked, 1607680 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_8", "verified": true, "solve_s": 226.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 2227917 lemmas checked, 2184693 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_9", "verified": true, "solve_s": 189.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 1770818 lemmas checked, 1807849 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_11", "verified": true, "solve_s": 57.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 906370 lemmas checked, 959055 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_12", "verified": true, "solve_s": 68.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 975542 lemmas checked, 1019253 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_13", "verified": true, "solve_s": 106.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1196134 lemmas checked, 1180787 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_10", "verified": true, "solve_s": 283.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 2318285 lemmas checked, 2361032 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_15", "verified": true, "solve_s": 53.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 757561 lemmas checked, 795519 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_14", "verified": true, "solve_s": 114.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1406363 lemmas checked, 1407446 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_16", "verified": true, "solve_s": 124.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1432862 lemmas checked, 1463757 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_18", "verified": true, "solve_s": 217.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2149058 lemmas checked, 2103638 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_19", "verified": true, "solve_s": 81.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1089081 lemmas checked, 1144568 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_0", "verified": true, "solve_s": 53.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 753595 lemmas checked, 773302 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_1", "verified": true, "solve_s": 121.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1242273 lemmas checked, 1121541 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_2", "verified": true, "solve_s": 83.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1046681 lemmas checked, 1021851 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_2_17", "verified": true, "solve_s": 552.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 3903363 lemmas checked, 3892815 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_4", "verified": true, "solve_s": 18.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 433206 lemmas checked, 452718 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_5", "verified": true, "solve_s": 67.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 991451 lemmas checked, 1060340 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_6", "verified": true, "solve_s": 14.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 366706 lemmas checked, 413739 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_7", "verified": true, "solve_s": 92.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1084546 lemmas checked, 1118066 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_8", "verified": true, "solve_s": 50.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 808861 lemmas checked, 854578 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_9", "verified": true, "solve_s": 72.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 933079 lemmas checked, 949548 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_3", "verified": true, "solve_s": 325.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 2493386 lemmas checked, 2490345 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_11", "verified": true, "solve_s": 75.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1095459 lemmas checked, 1100283 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_12", "verified": true, "solve_s": 69.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 930395 lemmas checked, 951544 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_10", "verified": true, "solve_s": 319.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 2368923 lemmas checked, 2327869 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_14", "verified": true, "solve_s": 93.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 1080262 lemmas checked, 1098335 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_13", "verified": true, "solve_s": 312.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 2546011 lemmas checked, 2551920 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_15", "verified": true, "solve_s": 254.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 2325997 lemmas checked, 2394451 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_17", "verified": true, "solve_s": 17.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 401785 lemmas checked, 453158 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_16", "verified": true, "solve_s": 295.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 2477642 lemmas checked, 2526779 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_18", "verified": true, "solve_s": 229.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 2297432 lemmas checked, 2411630 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_0", "verified": true, "solve_s": 66.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 869591 lemmas checked, 895875 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_3_19", "verified": true, "solve_s": 144.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1474240 lemmas checked, 1517768 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_2", "verified": true, "solve_s": 54.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 895110 lemmas checked, 927130 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_1", "verified": true, "solve_s": 69.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1015238 lemmas checked, 1070870 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_4", "verified": true, "solve_s": 24.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 489307 lemmas checked, 502837 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_5", "verified": true, "solve_s": 20.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 404320 lemmas checked, 432972 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_6", "verified": true, "solve_s": 27.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 608844 lemmas checked, 680365 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_3", "verified": true, "solve_s": 76.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 985105 lemmas checked, 961786 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_7", "verified": true, "solve_s": 31.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 615727 lemmas checked, 668217 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_8", "verified": true, "solve_s": 67.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 876766 lemmas checked, 827343 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_9", "verified": true, "solve_s": 67.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 881974 lemmas checked, 860614 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_11", "verified": true, "solve_s": 46.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 728970 lemmas checked, 723187 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_10", "verified": true, "solve_s": 61.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 857317 lemmas checked, 859162 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_12", "verified": true, "solve_s": 27.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 500255 lemmas checked, 547451 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_13", "verified": true, "solve_s": 99.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1245884 lemmas checked, 1237159 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_14", "verified": true, "solve_s": 106.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1231263 lemmas checked, 1230319 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_15", "verified": true, "solve_s": 44.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 791956 lemmas checked, 862442 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_16", "verified": true, "solve_s": 32.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 573865 lemmas checked, 615783 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_18", "verified": true, "solve_s": 12.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 368174 lemmas checked, 446308 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_17", "verified": true, "solve_s": 77.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 1004403 lemmas checked, 953460 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_4_19", "verified": true, "solve_s": 92.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 1118946 lemmas checked, 1126909 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_0", "verified": true, "solve_s": 88.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1046734 lemmas checked, 1075271 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_1", "verified": true, "solve_s": 88.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 1029831 lemmas checked, 1017508 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_2", "verified": true, "solve_s": 206.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1813090 lemmas checked, 1791569 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_3", "verified": true, "solve_s": 424.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1848310 lemmas checked, 1857160 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_5", "verified": true, "solve_s": 38.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 602836 lemmas checked, 639675 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_4", "verified": true, "solve_s": 653.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 1647658 lemmas checked, 1744682 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_7", "verified": true, "solve_s": 23.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 377763 lemmas checked, 395390 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_8", "verified": true, "solve_s": 105.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 644824 lemmas checked, 659100 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_9", "verified": true, "solve_s": 199.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 590318 lemmas checked, 616710 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_6", "verified": true, "solve_s": 1749.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 3296428 lemmas checked, 3103642 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_10", "verified": true, "solve_s": 1078.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 3190203 lemmas checked, 3155738 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_11", "verified": true, "solve_s": 618.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1714936 lemmas checked, 1720901 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_13", "verified": true, "solve_s": 337.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 967725 lemmas checked, 1027172 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_12", "verified": true, "solve_s": 1058.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 2606636 lemmas checked, 2617650 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_14", "verified": true, "solve_s": 697.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 2466637 lemmas checked, 2451223 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_16", "verified": true, "solve_s": 276.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1701448 lemmas checked, 1772839 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_15", "verified": true, "solve_s": 383.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 2329850 lemmas checked, 2185506 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_18", "verified": true, "solve_s": 136.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1102691 lemmas checked, 1129391 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_19", "verified": true, "solve_s": 41.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 513358 lemmas checked, 564258 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_0", "verified": true, "solve_s": 114.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 1024240 lemmas checked, 1048073 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_5_17", "verified": true, "solve_s": 353.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2044817 lemmas checked, 2054773 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_1", "verified": true, "solve_s": 417.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 2123820 lemmas checked, 2104600 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_2", "verified": true, "solve_s": 448.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2544229 lemmas checked, 2488971 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_4", "verified": true, "solve_s": 129.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 939307 lemmas checked, 946541 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_5", "verified": true, "solve_s": 137.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1097118 lemmas checked, 1082831 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_6", "verified": true, "solve_s": 101.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 777246 lemmas checked, 748305 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_3", "verified": true, "solve_s": 497.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 2720209 lemmas checked, 2631151 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_8", "verified": true, "solve_s": 91.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1082958 lemmas checked, 1101802 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_7", "verified": true, "solve_s": 480.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2442708 lemmas checked, 2374934 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_10", "verified": true, "solve_s": 90.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 828732 lemmas checked, 885719 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_11", "verified": true, "solve_s": 76.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 796413 lemmas checked, 785927 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_12", "verified": true, "solve_s": 51.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 621755 lemmas checked, 654531 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_9", "verified": true, "solve_s": 519.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 3042703 lemmas checked, 3027744 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_14", "verified": true, "solve_s": 266.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1976806 lemmas checked, 2091869 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_15", "verified": true, "solve_s": 140.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 1142921 lemmas checked, 1113460 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_13", "verified": true, "solve_s": 561.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 2949633 lemmas checked, 2909020 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_17", "verified": true, "solve_s": 270.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 1775231 lemmas checked, 1879047 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_18", "verified": true, "solve_s": 107.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 991269 lemmas checked, 1008057 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_19", "verified": true, "solve_s": 83.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 980717 lemmas checked, 1012134 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_0", "verified": true, "solve_s": 102.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 932278 lemmas checked, 958213 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_6_16", "verified": true, "solve_s": 463.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 2882549 lemmas checked, 2710079 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_2", "verified": true, "solve_s": 74.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 921329 lemmas checked, 977648 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_1", "verified": true, "solve_s": 92.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1075521 lemmas checked, 1084228 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_4", "verified": true, "solve_s": 32.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 583526 lemmas checked, 601313 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_5", "verified": true, "solve_s": 31.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 512264 lemmas checked, 505241 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_3", "verified": true, "solve_s": 127.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 1185734 lemmas checked, 1160796 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_6", "verified": true, "solve_s": 163.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 1849771 lemmas checked, 1917502 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_7", "verified": true, "solve_s": 292.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 2171378 lemmas checked, 2265312 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_9", "verified": true, "solve_s": 104.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1069729 lemmas checked, 1111278 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_10", "verified": true, "solve_s": 61.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 816409 lemmas checked, 881361 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_11", "verified": true, "solve_s": 17.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 348429 lemmas checked, 403401 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_12", "verified": true, "solve_s": 28.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 548405 lemmas checked, 611779 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_13", "verified": true, "solve_s": 56.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 805256 lemmas checked, 832815 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_8", "verified": true, "solve_s": 400.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 2866696 lemmas checked, 2837543 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_15", "verified": true, "solve_s": 5.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 219993 lemmas checked, 231690 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_16", "verified": true, "solve_s": 26.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 483361 lemmas checked, 544002 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_17", "verified": true, "solve_s": 225.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 1635776 lemmas checked, 1631191 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_18", "verified": true, "solve_s": 108.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 965319 lemmas checked, 954219 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_19", "verified": true, "solve_s": 42.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 628888 lemmas checked, 603740 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_7_14", "verified": true, "solve_s": 371.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 2860598 lemmas checked, 2869701 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_0", "verified": true, "solve_s": 90.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 978589 lemmas checked, 942825 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_1", "verified": true, "solve_s": 97.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1072638 lemmas checked, 1123206 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_3", "verified": true, "solve_s": 100.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1009864 lemmas checked, 990126 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_2", "verified": true, "solve_s": 143.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1316754 lemmas checked, 1369630 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_5", "verified": true, "solve_s": 67.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 921581 lemmas checked, 942532 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_6", "verified": true, "solve_s": 115.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1252589 lemmas checked, 1292123 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_7", "verified": true, "solve_s": 112.7, "check": "VERIFIED: unsatisfiable (151973 clauses, 1095092 lemmas checked, 1077494 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_8", "verified": true, "solve_s": 453.8, "check": "VERIFIED: unsatisfiable (151973 clauses, 2664008 lemmas checked, 2647791 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_9", "verified": true, "solve_s": 127.1, "check": "VERIFIED: unsatisfiable (151973 clauses, 1235599 lemmas checked, 1248820 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_10", "verified": true, "solve_s": 95.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 1077878 lemmas checked, 1159363 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_4", "verified": true, "solve_s": 710.9, "check": "VERIFIED: unsatisfiable (151973 clauses, 4070345 lemmas checked, 3924838 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_11", "verified": true, "solve_s": 147.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1659063 lemmas checked, 1732192 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_13", "verified": true, "solve_s": 20.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 413424 lemmas checked, 426823 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_14", "verified": true, "solve_s": 28.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 576219 lemmas checked, 575524 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_15", "verified": true, "solve_s": 59.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 895818 lemmas checked, 993270 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_16", "verified": true, "solve_s": 148.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1261584 lemmas checked, 1264258 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_12", "verified": true, "solve_s": 266.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 2301663 lemmas checked, 2327532 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_18", "verified": true, "solve_s": 65.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 908447 lemmas checked, 951402 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_19", "verified": true, "solve_s": 112.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 1127736 lemmas checked, 1161427 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_8_17", "verified": true, "solve_s": 212.2, "check": "VERIFIED: unsatisfiable (151973 clauses, 1778464 lemmas checked, 1865930 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_0", "verified": true, "solve_s": 69.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 821108 lemmas checked, 768156 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_2", "verified": true, "solve_s": 140.0, "check": "VERIFIED: unsatisfiable (151973 clauses, 1397219 lemmas checked, 1459577 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_1", "verified": true, "solve_s": 373.6, "check": "VERIFIED: unsatisfiable (151973 clauses, 2607828 lemmas checked, 2558972 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_4", "verified": true, "solve_s": 93.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 937223 lemmas checked, 887453 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_5", "verified": true, "solve_s": 44.5, "check": "VERIFIED: unsatisfiable (151973 clauses, 656891 lemmas checked, 725884 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_6", "verified": true, "solve_s": 25.4, "check": "VERIFIED: unsatisfiable (151973 clauses, 508829 lemmas checked, 514257 deletions applied, 0 ignored)"}
+{"cube": "ascon_k8/cube_9_7", "verified": true, "solve_s": 92.3, "check": "VERIFIED: unsatisfiable (151973 clauses, 996629 lemmas checked, 985470 deletions applied, 0 ignored)"}

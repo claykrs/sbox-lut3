@@ -220,4 +220,6 @@
 {"name": "mCrypton_S0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 145.7}
 {"name": "Optimal_S15", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 217.3}
 {"name": "mCrypton_S3", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 146.1}
+{"name": "Optimal_S14", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 198.0}
 {"name": "Optimal_S7", "min": 7, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 2.7}
+{"name": "Kuznyechik_nu0", "min": 8, "method": "sat+drup+sym", "verified": true, "cubes": 40, "solve_s": 319.9}
