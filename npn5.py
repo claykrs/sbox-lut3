@@ -32,7 +32,13 @@ def one(args):
     else:
         cl, _ = lut3.build(n, [f], k - 1, sym=False)
         path = f'proofs/npn{n}/{tt}_k{k - 1}'
-        r = refute(cl, path, 1e6)  # no real timeout (see docstring)
+        for attempt in range(5):  # pysat's proof temp file sometimes fails to open ("Cannot create proof file pointer")
+            try:
+                r = refute(cl, path, 1e6)  # no real timeout (see docstring)
+                break
+            except Exception as e:
+                r = {'verified': False, 'solver': f'ERROR {e}'}
+                time.sleep(2)
         for ext in ('.cnf', '.drat'):
             if r['verified'] and os.path.exists(path + ext):
                 os.remove(path + ext)
@@ -57,7 +63,8 @@ if __name__ == '__main__':
                 done.add(r['tt'])
     todo = [t for t in reps if t not in done][:a.limit]
     print(f'=== {time.ctime()}: {len(done)}/{len(reps)} done, {len(todo)} to do', flush=True)
-    with Pool(a.workers) as p, open(out, 'a', newline='\n') as f:
+    # pysat leaks a C FILE* per proof and the C runtime allows ~512, so workers are replaced every 200 classes (50 tasks of chunksize 4)
+    with Pool(a.workers, maxtasksperchild=50) as p, open(out, 'a', newline='\n') as f:
         for i, r in enumerate(p.imap_unordered(one, [(a.n, t) for t in todo], chunksize=4), 1):
             f.write(json.dumps(r) + '\n')
             f.flush()
