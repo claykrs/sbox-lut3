@@ -2,3 +2,4 @@ __pycache__/
 proofs/
 build/
 rupcheck/target/
+data/npn5_reps.txt
