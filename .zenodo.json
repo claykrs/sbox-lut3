@@ -1,0 +1,12 @@
+{
+  "title": "Exact minimum ternary-instruction circuits for 4-bit S-boxes, with checked proofs",
+  "creators": [
+    {
+      "name": "claykrs"
+    }
+  ],
+  "description": "Research software and accompanying draft with minimum-size circuits for 225 four-bit S-boxes and forward Ascon, depth profiles, AVX-512 and CUDA kernels, and verification summaries. Raw proof traces and unfinished searches are excluded.",
+  "license": "MIT",
+  "upload_type": "software",
+  "version": "2026-12-20-draft"
+}

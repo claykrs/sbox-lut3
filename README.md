@@ -4,12 +4,11 @@
 
 AVX-512 (`vpternlogq`) and NVIDIA GPUs (`lop3.b32`) each have one instruction that computes *any* Boolean
 function of three inputs. Fast, constant-time cipher code (bitslicing) evaluates an S-box as a chain of
-these instructions instead of a table lookup, which also avoids cache-timing leaks. Fewer instructions means
-a faster cipher.
+these instructions instead of a table lookup, which also avoids cache-timing leaks. Instruction count alone does not determine throughput.
 
 This repo gives the **exact minimum** number of such instructions for 225 published 4-bit S-boxes and the
 5-bit Ascon S-box, found by SAT-based exact synthesis. For each one it gives a circuit that reaches it, a
-machine-checked proof that one instruction fewer is impossible, and ready-to-paste C/CUDA kernels.
+lower bound by counting or checked SAT refutation, and ready-to-paste C/CUDA kernels.
 
 ## Results
 
@@ -28,6 +27,18 @@ Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status:
 **Status (2026-12-17):** all 225 4-bit minima have checked proofs. Serpent_type_S13 is also proved without
 symmetry breaking (40 of 40 cubes checked), and so is Ascon (200 of 200 cubes checked). The depth results
 cover all 226 ([latency](#latency)).
+
+## Scope of the [draft paper](paper/note.tex)
+
+The main set contains 225 four-bit permutations and forward Ascon. The extended five-bit run has
+verified minima for 3 of 10 targets as of 2026-12-20, including forward Ascon. Keccak χ costs 5 by
+counting and its inverse costs 6 with a checked size-5 refutation using symmetry breaking.
+[Both circuits and proof summaries](data/chi.jsonl) are separate from the 226 depth profiles.
+The other seven targets remain open. A timeout establishes no lower bound.
+
+For [single-output four-input functions](data/npn4.jsonl), the 222 classes under input permutations
+and input/output negations split into 14, 117 and 91 representatives at costs 1, 2 and 3.
+The five-input class survey is incomplete and excluded.
 
 ## What this means
 
@@ -49,8 +60,7 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   in G0, 8 in G2 and 36 in G8, the class of SKINNY and Piccolo. All have exactly 3 quadratic components and
   branch number 2, so **an optimal S-box from any other affine class, or with branch number 3, needs at
   least 5 instructions.** For example, no S-box in the affine class of PRESENT (G1) or PRINCE (G13) reaches 4.
-  **So a cipher designer can have best-possible security and the lowest possible cost at the same time,
-  but it has to be chosen on purpose.** `lut3.py` finds the exact cost of a 4-bit S-box in seconds, so it
+  These two S-box metrics alone do not establish cipher security. `lut3.py` finds the exact cost of a 4-bit S-box in seconds, so it
   can serve as a filter when searching for new S-boxes.
 - **Equivalent S-boxes can cost very different amounts.** Ascon's S-box is the Keccak χ map with linear
   layers before and after. χ alone takes 5 instructions (each output `a ^ (~b & c)` is one ternary op), but
@@ -109,23 +119,22 @@ The 8 DES S-boxes (6 inputs, 4 outputs) are far beyond exact search. `des.py` wr
 
 | | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
 |---|---|---|---|---|---|---|---|---|
-| Best known circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
+| Baseline circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
 | Checked lower bound | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 
-**Status (2026-12-17):** k = 8 refutations and shorter circuits (`des_improve.py`, window resynthesis) are running; no shorter circuit yet.
+All eight size-7 refutations passed. The size-8 attempts timed out, leaving the exact minima open.
 
 ## Cost model
 
 Every instruction is an arbitrary 3-input Boolean function of earlier values (inputs or instruction results)
 and costs 1. The outputs must be exactly the S-box bits; an output equal to an input bit costs 0. This is
-exactly what one `vpternlogq` or `lop3.b32` computes, so inverters are absorbed for free. Sovyn et al. count
-under a stricter model, in which counts can only be higher or equal, so every improvement above also holds in theirs.
+exactly what one `vpternlogq` or `lop3.b32` computes, so inverters are absorbed for free. Comparisons use the published counts. A shorter circuit may violate additional restrictions in another model.
 
 ## How strong is each claim
 
-- **Every circuit is correct (all 226).** Each is compiled to AVX-512 C and compared with the S-box table
+- **All 226 main minimum-size circuits passed hardware checks.** Each is compiled to AVX-512 C and compared with the S-box table
   on real hardware (`check_hw.py`, `kernels/test_avx512.c`). This check shares no code with the solver.
-- **Every minimum is proved.** "No circuit with one instruction fewer" is a SAT refutation whose DRUP proof
+- **The 226 main minima have lower bounds.** "No circuit with one instruction fewer" is a SAT refutation whose DRUP proof
   is checked by our own checker (`rupcheck/`, Rust). The `method` field in `data/proofs4.jsonl` gives the strength:
   - `counting` (4 S-boxes): the trivial bound. Each distinct output needs its own instruction.
   - `sat+drup` (29): plain encoding, no assumptions beyond the encoding itself.
