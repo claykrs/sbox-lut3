@@ -2,6 +2,8 @@
 
 **The fewest instructions needed to compute a crypto S-box on AVX-512 or NVIDIA GPUs, with proofs.**
 
+Paper: [PDF](https://github.com/claykrs/sbox-lut3/raw/main/paper/note.pdf) · [Zenodo, DOI 10.5281/zenodo.25560012](https://doi.org/10.5281/zenodo.25560012)
+
 AVX-512 (`vpternlogq`) and NVIDIA GPUs (`lop3.b32`) each have one instruction that computes *any* Boolean
 function of three inputs. Fast, constant-time cipher code (bitslicing) evaluates an S-box as a chain of
 these instructions instead of a table lookup, which also avoids cache-timing leaks. Instruction count alone does not determine throughput.
@@ -27,7 +29,7 @@ Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status:
 symmetry breaking (40 of 40 cubes checked), and so is Ascon (200 of 200 cubes checked). The depth results
 cover all 226 ([latency](#latency)).
 
-## Scope of the [paper](paper/note.pdf) ([source](paper/note.tex))
+## Scope of the [paper](https://github.com/claykrs/sbox-lut3/raw/main/paper/note.pdf) ([source](paper/note.tex))
 
 The main set contains 225 four-bit permutations and forward Ascon. The extended five-bit run has
 verified minima for 3 of 10 targets as of 2026-12-23, including forward Ascon. Keccak χ costs 5 by
