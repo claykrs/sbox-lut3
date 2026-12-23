@@ -16,8 +16,7 @@ lower bound by counting or checked SAT refutation, and ready-to-paste C/CUDA ker
 |---|---|
 | 4-bit S-boxes solved exactly | 225 / 225 (the list from Sovyn et al. 2023) |
 | Minimum instruction counts | 4: 5 S-boxes · 5: 12 · 6: 16 · 7: 134 · 8: 58 |
-| Better than the best published count | Minalpher, SC2000_4, Khazad_P, GOST_IETF_1, Optimal_S7 (8 → 7 each) |
-| Published count contradicted | Serpent_type_S13: published 7, minimum is 8 ([below](#serpent_type_s13)) |
+| Best earlier circuits | Sovyn et al. (journal version, 2023): their heuristic already reached **all 225 minima**; this repo proves none can be shorter ([below](#comparison-with-published-counts)) |
 | Optimal S-boxes that fit in 4 (all of them) | 7,667,712, in 52 classes, all in affine classes G0, G2 or G8 ([below](#what-this-means)) |
 | Ascon (NIST SP 800-232) | **9** instructions; 8 is impossible |
 | Examples | PRESENT 7 · SKINNY 4 · GIFT 6 · PRINCE 7 · Midori Sb0 6 / Sb1 7 · Serpent S0 7 · Piccolo 4 |
@@ -28,10 +27,10 @@ Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status:
 symmetry breaking (40 of 40 cubes checked), and so is Ascon (200 of 200 cubes checked). The depth results
 cover all 226 ([latency](#latency)).
 
-## Scope of the [draft paper](paper/note.tex)
+## Scope of the [paper](paper/note.pdf) ([source](paper/note.tex))
 
 The main set contains 225 four-bit permutations and forward Ascon. The extended five-bit run has
-verified minima for 3 of 10 targets as of 2026-12-20, including forward Ascon. Keccak χ costs 5 by
+verified minima for 3 of 10 targets as of 2026-12-23, including forward Ascon. Keccak χ costs 5 by
 counting and its inverse costs 6 with a checked size-5 refutation using symmetry breaking.
 [Both circuits and proof summaries](data/chi.jsonl) are separate from the 226 depth profiles.
 The other seven targets remain open. A timeout establishes no lower bound.
@@ -66,9 +65,9 @@ Each line is a consequence of a proved result, followed by what it does *not* sa
   layers before and after. χ alone takes 5 instructions (each output `a ^ (~b & c)` is one ternary op), but
   Ascon takes 9. The 4 extra instructions are the price of those linear layers. Standard design tools treat
   such S-boxes as equivalent; for this cost they are not.
-- **Heuristic counts in the literature can be wrong in both directions.** Here 5 published counts were
-  beaten and 1 is too low. A count that matters should come with a certificate. This repo's proofs use the
-  standard DRUP format, so anyone can check them with their own tools.
+- **The best heuristic was already optimal here, but only a proof shows it.** Counts alone moved between
+  versions of the same work ([below](#comparison-with-published-counts)). This repo's proofs use the standard DRUP
+  format, so anyone can check them with their own tools.
 - **GPU code gets the same savings.** `lop3.b32` has the same semantics, so the same circuits are minimal
   for bitsliced CUDA ciphers and for GPU key search. *Not yet run on a GPU.*
 
@@ -112,14 +111,15 @@ So for a latency-bound implementation, one extra instruction usually buys the sh
 ## DES
 
 The 8 DES S-boxes (6 inputs, 4 outputs) are far beyond exact search. `des.py` writes their tables
-([`data/des_sboxes.csv`](data/des_sboxes.csv)) and checks the best known LOP3 circuits, from hashcat
-(DeepLearningJohnDoe 2015), against them: [`data/des_circuits.jsonl`](data/des_circuits.jsonl).
+([`data/des_sboxes.csv`](data/des_sboxes.csv)) and checks the widely used 2015 LOP3 circuits (hashcat,
+DeepLearningJohnDoe) against them: [`data/des_circuits.jsonl`](data/des_circuits.jsonl).
 `des_bounds.py` refutes k instructions for k = 4, 5, ... with checked proofs (proved\*):
 [`data/des_bounds.jsonl`](data/des_bounds.jsonl).
 
 | | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
 |---|---|---|---|---|---|---|---|---|
-| Baseline circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
+| 2015 circuit (hashcat), checked | 25 | 24 | 25 | 18 | 25 | 24 | 24 | 23 |
+| Smallest we know of ([hackingotter/des-sboxes-lop3](https://github.com/hackingotter/des-sboxes-lop3), commit 9473a5a), checked | 22 | 18 | 20 | 15 | 21 | 21 | 21 | 18 |
 | Checked lower bound | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 
 All eight size-7 refutations passed. The size-8 attempts timed out, leaving the exact minima open.
@@ -128,7 +128,7 @@ All eight size-7 refutations passed. The size-8 attempts timed out, leaving the 
 
 Every instruction is an arbitrary 3-input Boolean function of earlier values (inputs or instruction results)
 and costs 1. The outputs must be exactly the S-box bits; an output equal to an input bit costs 0. This is
-exactly what one `vpternlogq` or `lop3.b32` computes, so inverters are absorbed for free. Comparisons use the published counts. A shorter circuit may violate additional restrictions in another model.
+exactly what one `vpternlogq` or `lop3.b32` computes, so inverters are absorbed for free.
 
 ## How strong is each claim
 
@@ -157,13 +157,25 @@ exactly what one `vpternlogq` or `lop3.b32` computes, so inverters are absorbed 
 - **The encoding never rules out a real circuit.** `test_encoding.py` plants random circuits of k gates and
   requires the solver to find one at k, with and without symmetry breaking (440 circuits, 0 failures).
 
-### Serpent_type_S13
+### Comparison with published counts
 
-Sovyn et al. list 7 ternary instructions for `03586fa179e4bcd2` (Serpent-type S13), and their output vectors
-(`7668_6d34_9572_53a6`) match ours. Our exact search refutes every 7-instruction circuit, under a cost model
-at least as permissive as theirs. So unless both our search and our checker are wrong, the minimum is 8. A
-second check, cube-split and *without* symmetry breaking (40 of 40 cubes checked), is in
-[`data/cubes/Serpent_type_S13_k7.jsonl`](data/cubes), so this result does not depend on the symmetry-breaking argument.
+Sovyn et al. published this list twice in 2023. The minima here add up to 1578, the total in the journal version,
+and they match all 225 circuit files released with it, one by one (checked 2026-12-23; every one of those circuits
+also computes its S-box correctly). So that heuristic found a
+shortest circuit every time.
+
+The table in the earlier conference version (total 1582, the `sovyn2023` column in `data/`) differs in six places:
+
+| S-box | Conference table | Minimum |
+|---|---|---|
+| Minalpher, SC2000_4, Khazad_P, GOST_IETF_1, Optimal_S7 | 8 | 7 |
+| Serpent_type_S13 (`03586fa179e4bcd2`) | 7 | 8 |
+
+The refutation of 7 for Serpent_type_S13 was also checked cube-split and *without* symmetry breaking (40 of 40 cubes,
+[`data/cubes/Serpent_type_S13_k7.jsonl`](data/cubes)), so it does not depend on the symmetry-breaking argument.
+
+**Correction (2026-12-23):** earlier versions of this README compared only with the conference table and claimed five
+improvements over the best published counts. That was wrong: the journal version already had them.
 
 ## Use the kernels
 
@@ -223,7 +235,7 @@ from its CNF.
 | `find_depth.py`, `data/depth4.jsonl` | Fewest instructions at each depth bound, with checked refutations |
 | `des.py`, `des_bounds.py`, `des_improve.py` | DES: tables and baseline check; checked lower bounds; window resynthesis |
 | `affine_class.c`, `classify_cost4.py` | Affine class (G0..G15) and branch numbers of each cost-4 class |
-| `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. 2023, count from sboxgates |
+| `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. (conference version), count from sboxgates |
 | `data/circuits4.jsonl`, `data/ascon.json` | Minimum and circuit per S-box (circuit format in `lut3.py`) |
 | `data/optimal_cost4.csv` | One representative per class of optimal S-boxes of cost 4: class size, affine class, quadratic components, branch numbers |
 | `data/affine_classes4.csv` | One representative of each of the 16 affine classes of optimal 4-bit S-boxes |
@@ -232,9 +244,16 @@ from its CNF.
 
 ## References
 
-- O. Sovyn, O. Khoma, V. Opirskyy, V. Kozachok. *Minimization of Bitsliced Representation of 4×4 S-Boxes
-  based on Ternary Logic Instruction.* CPITS 2023, CEUR-WS Vol-3421, paper 2. Source of the S-box list.
-- M. Dansarie. *sboxgates.* https://github.com/dansarie/sboxgates
+- Y. Sovyn, V. Khoma, I. Opirskyy, V. Kozachok. *Minimization of Bitsliced Representation of 4×4 S-Boxes
+  based on Ternary Logic Instruction.* CPITS 2023, [CEUR-WS Vol-3421, paper 2](https://ceur-ws.org/Vol-3421/paper2.pdf). Source of the S-box list.
+- Y. Sovyn, V. Khoma, I. Opirskyy. Journal version (in Ukrainian), Computer Systems and Networks 5(1), 2023,
+  [doi:10.23939/csn2023.01.103](https://doi.org/10.23939/csn2023.01.103). Links the 225 circuit files.
+- K. Stoffelen. *Optimizing S-box Implementations for Several Criteria using SAT Solvers.* FSE 2016,
+  [ePrint 2016/198](https://eprint.iacr.org/2016/198). The closest earlier exact work, for gates with at most 2 inputs.
+- F. Zhang, Z. Huang. *Optimizing S-box Implementations Using SAT Solvers: Revisited.* [ePrint 2023/1721](https://eprint.iacr.org/2023/1721).
+- W. Haaswijk, M. Soeken, A. Mishchenko, G. De Micheli. *SAT-Based Exact Synthesis: Encodings, Topology Families, and
+  Parallelism.* IEEE TCAD 39(4), 2020. The family of encodings used here.
+- M. Dansarie. *sboxgates.* JOSS 6(62), 2021. https://github.com/dansarie/sboxgates
 - N. Wetzler, M. Heule, W. Hunt. *DRAT-trim: Efficient checking and trimming using expressive clausal
   proofs.* SAT 2014. The DRUP/DRAT proof format.
 

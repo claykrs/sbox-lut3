@@ -1,19 +1,23 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,hyperref}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
 \title{Exact minimum ternary-instruction circuits for 4-bit S-boxes,\\ with checked proofs}
 \author{claykrs}
-\date{Draft, 2026-12-20}
+\date{2026-12-23}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 AVX-512 (\texttt{vpternlogq}) and NVIDIA GPUs (\texttt{lop3.b32}) each provide one instruction that computes
 any Boolean function of three inputs. Bitsliced, constant-time cipher code evaluates an S-box as a chain of
-such instructions, so the number of instructions is the cost. We give the exact minimum for all 225 4-bit
+such instructions, so the number of instructions is the cost. We prove the exact minimum for all 225 4-bit
 S-boxes in the list of Sovyn et al.\ (2023) and for the 5-bit Ascon S-box, each with a circuit that reaches it,
-verified on AVX-512 hardware. Lower bounds follow from counting or independently checked DRUP refutations. Five published counts improve from 8 to 7; one published count (Serpent-type S13, 7) is below the
-proved minimum of 8. A complete enumeration shows that exactly 7{,}667{,}712 optimal 4-bit S-boxes (52 classes)
+verified on AVX-512 hardware. The lower bounds follow from counting or from SAT refutations with DRUP proofs
+checked by a separate program; most of them also rely on a symmetry-breaking argument that is tested but not
+part of the certificate. The minima equal the counts reached by the heuristic circuits that Sovyn et al.\
+released with the 2023 journal version of their work, so those 225 circuits are now proved optimal.
+A complete enumeration shows that exactly 7{,}667{,}712 optimal 4-bit S-boxes (52 classes)
 cost 4 instructions, all in affine classes $G_0$, $G_2$ or $G_8$ with branch number 2. We also give the fewest
 instructions at every depth bound (latency), and checked lower bounds for the DES S-boxes.
 \end{abstract}
@@ -22,7 +26,24 @@ instructions at every depth bound (latency), and checked lower bounds for the DE
 A circuit is a sequence of instructions, each an arbitrary 3-input Boolean function of inputs or earlier
 results, each costing 1. Outputs must equal the S-box bits; an output equal to an input bit costs 0.
 This is exactly what one \texttt{vpternlogq} or \texttt{lop3.b32} computes, so inversions are free.
-We compare reported counts with our model. A shorter circuit need not satisfy additional restrictions in another model.
+Moving data into and out of bitsliced form is not counted.
+
+\section{Related work}
+\paragraph{Exact S-box circuits.} Stoffelen \cite{stoffelen} used SAT solvers to find small S-box circuits under
+several criteria (multiplicative complexity, bitslice gate complexity, gate complexity and depth), building on
+earlier encodings by Courtois et al.\ and Mourouzis. An unsatisfiable answer at $k-1$ gates proves $k$ minimal,
+and he obtains proved minima for several 4-bit S-boxes. Zhang and Huang \cite{zhanghuang} give a faster encoding
+based on algebraic normal forms and tighten several of these ranges. Both count gates with at most two inputs.
+We use the same principle for a different cost, one instruction computing any 3-input function, and add proofs
+that can be checked without trusting the solver.
+\paragraph{Exact synthesis.} Encoding ``$k$ gates compute $f$'' with selection variables and truth tables is
+standard in logic synthesis; see Kojevnikov et al.\ \cite{kojevnikov} and Haaswijk et al.\ \cite{haaswijk}, who also
+compare symmetry-breaking constraints. Our encoding belongs to this family and is not new in itself.
+\paragraph{Ternary instructions.} \texttt{sboxgates} \cite{sboxgates} searches for S-box circuits with 3-input
+lookup tables. Sovyn et al.\ \cite{sovyn} gave a stronger heuristic and counts for 225 4-bit S-boxes, 1582
+instructions in total. Their later journal version \cite{sovynj} reports a total of 1578 and releases the
+circuits. A later paper \cite{sovyn25} treats 8-bit S-boxes and DES. These methods give upper bounds only.
+We know of no earlier proof of minimality for this instruction on these S-boxes.
 
 \section{Method}
 \paragraph{Encoding.} ``$k$ instructions compute $S$'' is encoded in CNF: for each instruction a choice of
@@ -33,8 +54,8 @@ from the counting bound (each distinct nonlinear output needs its own instructio
 forbid unused instructions. They keep at least one minimum circuit (argument in \texttt{lut3.build};
 tested by planting 440 random circuits, each found again with and without symmetry breaking). Results that
 use them are marked proved$^*$.
-\paragraph{Certificates.} Every refutation emits a DRUP proof, checked by \texttt{rupcheck}, an independent
-checker of about 130 lines of Rust that shares no code with the solver. Large instances are split into cubes on
+\paragraph{Certificates.} Every refutation emits a DRUP proof \cite{drat}, checked by \texttt{rupcheck}, our own
+checker of about 130 lines of Rust, which shares no code with the solver. Large instances are split into cubes on
 the input triples of the first two instructions; the exactly-one constraint makes the cubes cover all cases.
 \paragraph{Circuits.} Each of the 226 main minimum-size circuits is compiled to AVX-512 C and compared with the S-box table on hardware.
 
@@ -49,10 +70,14 @@ plain encoding, the rest proved$^*$.}
 \end{table}
 
 \begin{itemize}
-\item Better than published: Minalpher, SC2000\_4, Khazad\_P, GOST\_IETF\_1, Optimal\_S7 (8 to 7 each).
-\item Published count contradicted: Serpent-type S13 (\texttt{03586fa179e4bcd2}), listed with 7, has minimum 8.
-  The refutation of 7 is checked twice: with symmetry breaking, and cube-split without it (40 of 40 cubes),
-  so it does not depend on the symmetry-breaking argument.
+\item The minima sum to 1578, the total reported in \cite{sovynj}. We compared them one by one with the 225
+  circuit files released with that paper (read on 2026-12-23): all 225 circuits compute their S-box, and every
+  count agrees. The heuristic therefore reached the
+  optimum on the whole list, and none of these circuits can be shortened.
+\item The table in the earlier conference version \cite{sovyn} differs in six places. It lists 8 for Minalpher,
+  SC2000\_4, Khazad\_P, GOST\_IETF\_1 and Optimal\_S7, where the minimum is 7, and 7 for the Serpent-type S13
+  (\texttt{03586fa179e4bcd2}), where it is 8. The refutation of 7 for S13 is checked twice: with symmetry breaking, and
+  cube-split without it (40 of 40 cubes), so it does not depend on the symmetry-breaking argument.
 \item Ascon (NIST SP 800-232): 9 instructions; all 200 cubes at size 8 were refuted without symmetry breaking.
   Although Ascon's S-box is affine equivalent to the Keccak $\chi$ map, which costs 5, Ascon costs 9. The inverse of $\chi$ costs 6 (proved$^*$).
 \item Examples: PRESENT 7, SKINNY 4, GIFT 6, PRINCE 7, Midori Sb0 6 / Sb1 7, Serpent S0 7, Piccolo 4.
@@ -63,7 +88,7 @@ An optimal S-box (bijective, differential uniformity 4, linearity 8) has four di
 so it needs at least 4 instructions. Among the 156 optimal S-boxes in the list, exactly 5 reach 4
 (SKINNY, Piccolo, PRoST, UDCIKMP11, Piccolo$^{-1}$). An exhaustive walk over all 4-instruction circuits finds
 every optimal S-box of cost 4: exactly 7{,}667{,}712, in 52 classes of 147{,}456 under permuting and negating
-inputs and outputs. Using the class numbering transcribed in the repository, they lie in only three of the 16 affine classes of Leander and Poschmann: 8 classes in
+inputs and outputs. Using the class numbering transcribed in the repository, they lie in only three of the 16 affine classes of Leander and Poschmann \cite{lp}: 8 classes in
 $G_0$, 8 in $G_2$ and 36 in $G_8$. All have exactly 3 quadratic components and branch number 2. Hence an optimal
 S-box in any other affine class, or with branch number 3, needs at least 5 instructions; for example no S-box
 affine equivalent to PRESENT ($G_1$) or PRINCE ($G_{13}$) reaches 4. This is exhaustive search (rerun without
@@ -83,9 +108,11 @@ Across all 226 S-boxes, including PRINCE, we obtain the following results.
 \end{itemize}
 
 \section{DES}
-The 8 DES S-boxes (6 to 4 bits) are beyond exact search. The baseline LOP3 circuits (hashcat) use
-25, 24, 25, 18, 25, 24, 24, 23 instructions (checked against the tables). Checked refutations (proved$^*$)
-give a lower bound of 8 for each. The exact minima remain open.
+The 8 DES S-boxes (6 to 4 bits) are beyond our exact search. The smallest circuits we know of are those of
+\cite{hackingotter}, with 22, 18, 20, 15, 21, 21, 21 and 18 instructions for S1 to S8 (156 in total, against 177 in
+\cite{sovyn25} and 188 in the widely used 2015 set). We evaluated all eight against the DES tables, and they are
+correct. Checked refutations (proved$^*$) give a lower bound of 8 for each S-box. The gap is wide and the exact
+minima remain open.
 
 \section{Single-output functions}
 Among the 222 four-input Boolean functions up to input permutations and input and output negations,
@@ -94,14 +121,32 @@ individual functions, whereas S-box outputs may share intermediate results.
 
 \section{Artifacts}
 The archive includes verification summaries. Raw DRUP traces are excluded.
+Code, circuits, AVX-512 and CUDA kernels and proof logs are at
+\url{https://github.com/claykrs/sbox-lut3}.
 
-Code, circuits, AVX-512 and CUDA kernels, proof logs: \url{https://github.com/claykrs/sbox-lut3}.
-
-\begin{thebibliography}{9}
-\bibitem{sovyn} O.~Sovyn, O.~Khoma, V.~Opirskyy, V.~Kozachok. Minimization of bitsliced representation of
-  4$\times$4 S-boxes based on ternary logic instruction. CPITS 2023, CEUR-WS Vol-3421.
+\begin{thebibliography}{99}
+\bibitem{sovyn} Y.~Sovyn, V.~Khoma, I.~Opirskyy, V.~Kozachok. Minimization of bitsliced representation of
+  4$\times$4 S-boxes based on ternary logic instruction. CPITS 2023, CEUR-WS Vol.~3421.
+  \url{https://ceur-ws.org/Vol-3421/paper2.pdf}
+\bibitem{sovynj} Y.~Sovyn, V.~Khoma, I.~Opirskyy. Minimization of bitsliced-representation of 4$\times$4 S-boxes
+  based on ternary logic instruction (in Ukrainian). Computer Systems and Networks 5(1), 103--113, 2023.
+  \url{https://doi.org/10.23939/csn2023.01.103}
+\bibitem{sovyn25} Y.~Sovyn, I.~Opirskyy, V.~Komarnytskyi. Finding bitsliced representations of large S-boxes based
+  on ternary logical instructions (in Ukrainian). Modern Information Security 1(61), 153--164, 2025.
+  \url{https://doi.org/10.31673/2409-7292.2025.017435}
+\bibitem{stoffelen} K.~Stoffelen. Optimizing S-box implementations for several criteria using SAT solvers.
+  FSE 2016, LNCS 9783, 140--160. \url{https://eprint.iacr.org/2016/198}
+\bibitem{zhanghuang} F.~Zhang, Z.~Huang. Optimizing S-box implementations using SAT solvers: revisited.
+  IACR ePrint 2023/1721. \url{https://eprint.iacr.org/2023/1721}
+\bibitem{kojevnikov} A.~Kojevnikov, A.~Kulikov, G.~Yaroslavtsev. Finding efficient circuits using SAT-solvers.
+  SAT 2009, LNCS 5584, 32--44.
+\bibitem{haaswijk} W.~Haaswijk, M.~Soeken, A.~Mishchenko, G.~De~Micheli. SAT-based exact synthesis: encodings,
+  topology families, and parallelism. IEEE TCAD 39(4), 871--884, 2020.
+\bibitem{sboxgates} M.~Dansarie. sboxgates: a program for finding low gate count implementations of S-boxes.
+  Journal of Open Source Software 6(62), 2946, 2021. \url{https://github.com/dansarie/sboxgates}
+\bibitem{hackingotter} hackingotter. des-sboxes-lop3, commit \texttt{9473a5a}, 2026.
+  \url{https://github.com/hackingotter/des-sboxes-lop3}
 \bibitem{lp} G.~Leander, A.~Poschmann. On the classification of 4 bit S-boxes. WAIFI 2007.
-\bibitem{sboxgates} M.~Dansarie. sboxgates. \url{https://github.com/dansarie/sboxgates}
 \bibitem{drat} N.~Wetzler, M.~Heule, W.~Hunt. DRAT-trim: efficient checking and trimming using expressive
   clausal proofs. SAT 2014.
 \end{thebibliography}

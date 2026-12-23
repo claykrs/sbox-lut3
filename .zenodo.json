@@ -5,8 +5,29 @@
       "name": "claykrs"
     }
   ],
-  "description": "Research software and accompanying draft with minimum-size circuits for 225 four-bit S-boxes and forward Ascon, depth profiles, AVX-512 and CUDA kernels, and verification summaries. Raw proof traces and unfinished searches are excluded.",
+  "description": "Paper (paper/note.pdf) and research software. Proves the exact minimum number of 3-input logic instructions (AVX-512 vpternlogq, NVIDIA lop3.b32) for 225 four-bit S-boxes and the Ascon S-box, with a circuit for each, depth profiles, AVX-512 and CUDA kernels, and proof-check logs. The minima equal the counts of the heuristic circuits released by Sovyn et al. (2023), which are thereby proved optimal. Raw proof traces are not included.",
   "license": "MIT",
   "upload_type": "software",
-  "version": "2026-12-20-draft"
+  "version": "1.0.0",
+  "keywords": [
+    "S-box",
+    "bitslicing",
+    "vpternlog",
+    "LOP3",
+    "SAT",
+    "exact synthesis",
+    "DRUP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.23939/csn2023.01.103",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://eprint.iacr.org/2016/198",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
 }

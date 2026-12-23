@@ -30,3 +30,11 @@
 {"name": "DES_S7", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 95.1, "check": "VERIFIED: unsatisfiable (272358 clauses, 825475 lemmas checked, 916116 deletions applied, 0 ignored)"}
 {"name": "DES_S6", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 96.2, "check": "VERIFIED: unsatisfiable (272358 clauses, 755924 lemmas checked, 775860 deletions applied, 0 ignored)"}
 {"name": "DES_S8", "k": 7, "method": "sat+drup+sym", "verified": true, "solve_s": 58.7, "check": "VERIFIED: unsatisfiable (272358 clauses, 763968 lemmas checked, 863173 deletions applied, 0 ignored)"}
+{"name": "DES_S3", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S1", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S4", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S2", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S5", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S7", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S6", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
+{"name": "DES_S8", "k": 8, "method": "sat+drup+sym", "verified": false, "solver": "TIMEOUT"}
