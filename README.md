@@ -205,6 +205,31 @@ A faster S-box circuit was already known here; what this repo adds is the proof 
 zig cc -O2 -mavx512f -o build/present.exe examples/present_bitsliced.c && build/present.exe
 ```
 
+## Example: Ascon on AVX-512
+
+[`examples/ascon_avx512.c`](examples/ascon_avx512.c) runs the Ascon permutation (NIST SP 800-232: Ascon-AEAD128,
+Ascon-Hash256, Ascon-XOF128) with the 9-instruction S-box circuit, the proved minimum (the reference S-box takes
+22 instructions). The linear layer is 2 `vprorq` and one 3-way XOR `vpternlogq` per word. Two shapes: one state
+in 5 `xmm` registers (AVX-512VL), and 8 independent states in 5 `zmm` registers. The program first checks the S-box
+table against the spec's round function, then both shapes against the reference on 1000 random states.
+
+ns per 12-round permutation, median of 5 runs (gcc 15, Windows, one core of the PC this repo was made on):
+
+| | gcc -O2 | gcc -O3 |
+|---|---:|---:|
+| reference opt64, 1 state (64-bit scalar) | 53.6 | 48.1 |
+| this, 1 state (`xmm`) | 46.3 | 39.2 |
+| reference with AND/XOR/NOT intrinsics, 8 states (`zmm`) | 21.0 | 8.6 |
+| this, 8 states (`zmm`) | 7.6 | 7.3 |
+
+So: about 1.2x on one state, and 1.2x to 2.8x on 8 states depending on how much of the reference the compiler
+merges into `vpternlogq` itself (gcc -O3 merges most of it). The circuit's 9 instructions are a floor no compiler
+can go under.
+
+```
+gcc -O2 -march=native -o build/ascon.exe examples/ascon_avx512.c && build/ascon.exe
+```
+
 ## Reproduce
 
 Needs Python 3.10+, Rust (for the proof checker), and a C compiler with AVX-512 support for the hardware
@@ -251,6 +276,7 @@ from its CNF.
 | `affine_class.c`, `classify_cost4.py` | Affine class (G0..G15) and branch numbers of each cost-4 class |
 | `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. (conference version), count from sboxgates |
 | `data/circuits4.jsonl`, `data/ascon.json` | Minimum and circuit per S-box (circuit format in `lut3.py`) |
+| `examples/ascon_avx512.c` | Ascon permutation with the 9-instruction S-box, 1 and 8 states, checked against the reference, with a benchmark |
 | `data/optimal_cost4.csv` | One representative per class of optimal S-boxes of cost 4: class size, affine class, quadratic components, branch numbers |
 | `data/affine_classes4.csv` | One representative of each of the 16 affine classes of optimal 4-bit S-boxes |
 | `data/proofs4.jsonl` | Proof method and verdict per S-box |
