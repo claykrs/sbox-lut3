@@ -1,0 +1,7 @@
+load("//tests:defs.bzl", "program_test")
+
+program_test(
+    name = "ascon_sbox",
+    processor = "x86-64-v4+vbmi2+vnni+vpopcntdq",
+    status = 7,
+)

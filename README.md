@@ -20,7 +20,8 @@ lower bound by counting or checked SAT refutation, and ready-to-paste C/CUDA ker
 | Minimum instruction counts | 4: 5 S-boxes · 5: 12 · 6: 16 · 7: 134 · 8: 58 |
 | Best earlier circuits | Sovyn et al. (journal version, 2023): their heuristic already reached **all 225 minima**; this repo proves none can be shorter ([below](#comparison-with-published-counts)) |
 | Optimal S-boxes that fit in 4 (all of them) | 7,667,712, in 52 classes, all in affine classes G0, G2 or G8 ([below](#what-this-means)) |
-| Ascon (NIST SP 800-232) | **9** instructions; 8 is impossible |
+| Ascon (NIST SP 800-232) | **9** instructions; 8 is impossible; the AVX-512 code is also proved correct with Rattle ([rattle/](rattle/README.md)). Its inverse: **10** (proved\*) |
+| Key fused into the S-box | GIFT: **8** instructions for S-box + round key, against 6 + 4 = 10 done apart (7 is impossible); SKINNY: no gain ([below](#key-fusion)) |
 | Examples | PRESENT 7 · SKINNY 4 · GIFT 6 · PRINCE 7 · Midori Sb0 6 / Sb1 7 · Serpent S0 7 · Piccolo 4 |
 
 Per-S-box results: [`data/circuits4.jsonl`](data/circuits4.jsonl). Proof status: [`data/proofs4.jsonl`](data/proofs4.jsonl).
@@ -32,10 +33,11 @@ cover all 226 ([latency](#latency)).
 ## Scope of the [paper](https://github.com/claykrs/sbox-lut3/raw/main/paper/note.pdf) ([source](paper/note.tex))
 
 The main set contains 225 four-bit permutations and forward Ascon. The extended five-bit run has
-verified minima for 3 of 10 targets as of 2026-12-23, including forward Ascon. Keccak χ costs 5 by
-counting and its inverse costs 6 with a checked size-5 refutation using symmetry breaking.
-[Both circuits and proof summaries](data/chi.jsonl) are separate from the 226 depth profiles.
-The other seven targets remain open. A timeout establishes no lower bound.
+verified minima for 4 of 10 targets as of 2026-12-26: Keccak χ 5 (counting), χ inverse 6, Ascon 9 and the
+**Ascon inverse 10** (all 200 cubes of size 9 refuted with checked DRUP proofs, symmetry breaking; v1.0 listed 11,
+a found circuit). Best circuits found for two more: PRIMATEs 15, gold5 19. All six with circuits:
+[`data/five.jsonl`](data/five.jsonl); the Ascon-inverse cubes: [`data/cubes/Ascon_inv_k9_sym.jsonl`](data/cubes/Ascon_inv_k9_sym.jsonl).
+The other four targets remain open. A timeout establishes no lower bound.
 
 For [single-output four-input functions](data/npn4.jsonl), the 222 classes under input permutations
 and input/output negations split into 14, 117 and 91 representatives at costs 1, 2 and 3.
@@ -205,6 +207,22 @@ A faster S-box circuit was already known here; what this repo adds is the proof 
 zig cc -O2 -mavx512f -o build/present.exe examples/present_bitsliced.c && build/present.exe
 ```
 
+## Key fusion
+
+A bitsliced cipher with a fixed key XORs a round-key word into each S-box input or output. The key is known before
+any data, so any function of the round key can be precomputed. [`keyfuse.py`](keyfuse.py) finds the smallest circuit
+for the S-box and its key XOR together, where each gate may take one precomputed key word as an input (vpternlog has
+one memory or broadcast operand). Done apart, the cost is the S-box minimum plus 4 XORs.
+
+| Cipher (key after the S-box) | Apart | Fused |
+|---|---:|---:|
+| GIFT | 6 + 4 = 10 | **8** (7 refuted) |
+| SKINNY | 4 + 4 = 8 | 8 (4 to 7 refuted): no gain |
+| Serpent, PRESENT, PRINCE, Midori | 11 or 12 | at least 8 so far, search running |
+
+The model restricts key words to XORs of key bits (`--keylin`); every refutation was re-solved with a DRUP proof and
+checked. Rows: [`data/keyfuse.jsonl`](data/keyfuse.jsonl).
+
 ## Example: Ascon on AVX-512
 
 [`examples/ascon_avx512.c`](examples/ascon_avx512.c) runs the Ascon permutation (NIST SP 800-232: Ascon-AEAD128,
@@ -276,6 +294,8 @@ from its CNF.
 | `affine_class.c`, `classify_cost4.py` | Affine class (G0..G15) and branch numbers of each cost-4 class |
 | `data/sboxes4.csv` | Input: name, S-box (hex), count from Sovyn et al. (conference version), count from sboxgates |
 | `data/circuits4.jsonl`, `data/ascon.json` | Minimum and circuit per S-box (circuit format in `lut3.py`) |
+| `data/five.jsonl`, `data/keyfuse.jsonl`, `keyfuse.py` | 5-bit results with circuits; key fusion (v1.1) |
+| `rattle/` | The Ascon S-box AVX-512 code proved correct in Rattle (v1.1) |
 | `examples/ascon_avx512.c` | Ascon permutation with the 9-instruction S-box, 1 and 8 states, checked against the reference, with a benchmark |
 | `data/optimal_cost4.csv` | One representative per class of optimal S-boxes of cost 4: class size, affine class, quadratic components, branch numbers |
 | `data/affine_classes4.csv` | One representative of each of the 16 affine classes of optimal 4-bit S-boxes |

@@ -4,7 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Exact minimum ternary-instruction circuits for 4-bit S-boxes,\\ with checked proofs}
 \author{claykrs}
-\date{2026-12-23}
+\date{2026-12-26 (version 1.1)}
 \begin{document}
 \maketitle
 
@@ -79,7 +79,7 @@ plain encoding, the rest proved$^*$.}
   (\texttt{03586fa179e4bcd2}), where it is 8. The refutation of 7 for S13 is checked twice: with symmetry breaking, and
   cube-split without it (40 of 40 cubes), so it does not depend on the symmetry-breaking argument.
 \item Ascon (NIST SP 800-232): 9 instructions; all 200 cubes at size 8 were refuted without symmetry breaking.
-  Although Ascon's S-box is affine equivalent to the Keccak $\chi$ map, which costs 5, Ascon costs 9. The inverse of $\chi$ costs 6 (proved$^*$).
+  Although Ascon's S-box is affine equivalent to the Keccak $\chi$ map, which costs 5, Ascon costs 9. The inverse of $\chi$ costs 6 (proved$^*$), and the inverse of Ascon costs 10 (proved$^*$: all 200 cubes at size 9 refuted with checked proofs; version 1.0 listed 11, a found circuit). The 9-instruction Ascon code is also proved correct as x86 machine code in Rattle's x86 model (\texttt{rattle/} in the repository): it computes the S-box on input words that hold all 32 inputs, which covers every input because \texttt{vpternlogq} acts bitwise.
 \item Examples: PRESENT 7, SKINNY 4, GIFT 6, PRINCE 7, Midori Sb0 6 / Sb1 7, Serpent S0 7, Piccolo 4.
 \end{itemize}
 
@@ -106,6 +106,13 @@ Across all 226 S-boxes, including PRINCE, we obtain the following results.
 \item reaching the size minimum can take much more depth: GOST\_IETF\_1 needs 8 at every depth up to 6 and
   7 only at depth 7. PRINCE needs 8 at depths 2 through 4 and 7 at depth 5.
 \end{itemize}
+
+\section{Key fusion}
+With a fixed key, a bitsliced cipher XORs a round-key word into each S-box input or output, and any function of the
+key can be precomputed. If each gate may also take one precomputed key word (the single memory operand of
+\texttt{vpternlogq}), the S-box and its key XOR can share gates. For GIFT, whose key enters after the S-box, the fused
+minimum is 8 instructions, against $6+4=10$ when done apart (7 is refuted, with key words restricted to XORs of key bits).
+SKINNY gains nothing (8). For Serpent, PRESENT, PRINCE and Midori the fused cost is at least 8; the searches continue.
 
 \section{DES}
 The 8 DES S-boxes (6 to 4 bits) are beyond our exact search. The smallest circuits we know of are those of

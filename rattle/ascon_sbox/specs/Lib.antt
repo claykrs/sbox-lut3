@@ -1,0 +1,48 @@
+-- The Ascon S-box (NIST SP 800-232) as 9 vpternlogq instructions, the proved minimum (sbox-lut3, data/ascon.json).
+-- The S-box acts on each bit position alone, so 5 words whose bits run through all 32 inputs (twice, in 64 bits)
+-- check it on every input at once: output j of the code must be column j of the S-box table.
+
+from Prim.Native.Nat use ℕ
+from RattleAssembly.Body use Body
+from RattleAssembly.Notation use Instruction, imm, mov, rax, rcx, reg, ret, vmov, vmovq, vmovq_out, vreg, vzeroupper
+from RattleAssembly.WideNotation use vpternlogq
+from std.List use List, [], ◌++◌, ◌∷◌
+
+-- x_i: input bit i of S-box inputs 0..31, twice
+abbrev pub inputs : List Instruction
+inputs = [
+    mov rcx (imm 0xaaaa_aaaa_aaaa_aaaa), vmovq 0 rcx,
+    mov rcx (imm 0xcccc_cccc_cccc_cccc), vmovq 1 rcx,
+    mov rcx (imm 0xf0f0_f0f0_f0f0_f0f0), vmovq 2 rcx,
+    mov rcx (imm 0xff00_ff00_ff00_ff00), vmovq 3 rcx,
+    mov rcx (imm 0xffff_0000_ffff_0000), vmovq 4 rcx ]
+
+-- gate g writes register 5 + g; vpternlogq D B C imm reads D, B, C as the table index (D << 2) | (B << 1) | C
+abbrev pub gates : List Instruction
+gates = [
+    vmov 5 (vreg 4), vpternlogq 5 3 (vreg 2) 30,
+    vmov 6 (vreg 5), vpternlogq 6 3 (vreg 2) 102,
+    vmov 7 (vreg 6), vpternlogq 7 1 (vreg 0) 102,
+    vmov 8 (vreg 6), vpternlogq 8 1 (vreg 0) 45,
+    vmov 9 (vreg 5), vpternlogq 9 2 (vreg 0) 90,
+    vmov 10 (vreg 9), vpternlogq 10 6 (vreg 1) 210,
+    vmov 11 (vreg 9), vpternlogq 11 7 (vreg 3) 54,
+    vmov 12 (vreg 9), vpternlogq 12 7 (vreg 3) 108,
+    vmov 13 (vreg 7), vpternlogq 13 6 (vreg 4) 54 ]
+
+abbrev pub output : ℕ → Body
+output r = record { code = inputs ++ gates ++ [ vmovq_out rax r, vzeroupper, ret ]; Claims = Unit }
+abbrev pub out0 : Body
+out0 = output 12
+
+abbrev pub out1 : Body
+out1 = output 13
+
+abbrev pub out2 : Body
+out2 = output 8
+
+abbrev pub out3 : Body
+out3 = output 10
+
+abbrev pub out4 : Body
+out4 = output 11

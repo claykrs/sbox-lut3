@@ -1,0 +1,59 @@
+//! The Ascon S-box as 9 vpternlogq instructions, proved down to the machine code on all 32 inputs.
+
+#![total]
+
+asm fn out0() -> u64
+    ensures { result ≡ 0xcc66_3366_cc66_3366 }
+    for "x86-64-v4+vbmi2+vnni+vpopcntdq" { specs.out0 }
+{
+    0xcc66_3366_cc66_3366
+}
+
+asm fn out1() -> u64
+    ensures { result ≡ 0xf00f_6996_f00f_6996 }
+    for "x86-64-v4+vbmi2+vnni+vpopcntdq" { specs.out1 }
+{
+    0xf00f_6996_f00f_6996
+}
+
+asm fn out2() -> u64
+    ensures { result ≡ 0xd22d_d22d_d22d_d22d }
+    for "x86-64-v4+vbmi2+vnni+vpopcntdq" { specs.out2 }
+{
+    0xd22d_d22d_d22d_d22d
+}
+
+asm fn out3() -> u64
+    ensures { result ≡ 0x6aa9_9556_6aa9_9556 }
+    for "x86-64-v4+vbmi2+vnni+vpopcntdq" { specs.out3 }
+{
+    0x6aa9_9556_6aa9_9556
+}
+
+asm fn out4() -> u64
+    ensures { result ≡ 0x99c3_993c_99c3_993c }
+    for "x86-64-v4+vbmi2+vnni+vpopcntdq" { specs.out4 }
+{
+    0x99c3_993c_99c3_993c
+}
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    if out0() != 0xcc66_3366_cc66_3366 {
+        return 1;
+    }
+    if out1() != 0xf00f_6996_f00f_6996 {
+        return 2;
+    }
+    if out2() != 0xd22d_d22d_d22d_d22d {
+        return 3;
+    }
+    if out3() != 0x6aa9_9556_6aa9_9556 {
+        return 4;
+    }
+    if out4() != 0x99c3_993c_99c3_993c {
+        return 5;
+    }
+    7
+}

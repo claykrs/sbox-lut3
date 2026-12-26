@@ -5,10 +5,10 @@
       "name": "claykrs"
     }
   ],
-  "description": "Paper (paper/note.pdf) and research software. Proves the exact minimum number of 3-input logic instructions (AVX-512 vpternlogq, NVIDIA lop3.b32) for 225 four-bit S-boxes and the Ascon S-box, with a circuit for each, depth profiles, AVX-512 and CUDA kernels, and proof-check logs. The minima equal the counts of the heuristic circuits released by Sovyn et al. (2023), which are thereby proved optimal. Raw proof traces are not included.",
+  "description": "Paper (paper/note.pdf) and research software. Proves the exact minimum number of 3-input logic instructions (AVX-512 vpternlogq, NVIDIA lop3.b32) for 225 four-bit S-boxes and the Ascon S-box (and, in 1.1, its inverse: 10), with a circuit for each, depth profiles, AVX-512 and CUDA kernels, and proof-check logs. The minima equal the counts of the heuristic circuits released by Sovyn et al. (2023), which are thereby proved optimal. Version 1.1 adds the Ascon AVX-512 permutation example, key fusion (GIFT: 8 instead of 10), and a Rattle proof that the Ascon S-box machine code is correct. Raw proof traces are not included.",
   "license": "MIT",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": [
     "S-box",
     "bitslicing",
